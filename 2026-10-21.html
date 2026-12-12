@@ -141,7 +141,6 @@ footer b{color:var(--ink)}
 .tip b{font-size:14px}
 .tip .k{color:var(--ink2)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.private-banner{font-size:13px;font-weight:600;background:var(--accent-soft);border:1px solid var(--accent);border-radius:10px;padding:10px 14px;margin:0 0 16px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
 .card{border:1px solid var(--border);border-radius:12px;padding:20px;background:var(--surface);min-width:0}
 .card-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
@@ -155,9 +154,6 @@ footer b{color:var(--ink)}
 .chip{font-size:12px;border:1px solid var(--border);border-radius:6px;padding:3px 8px;background:var(--surface2);overflow-wrap:anywhere;max-width:100%}
 .chip.risk::before{content:"⚠ "}
 .chip.miss{color:var(--muted)}
-.cond{font-size:12.5px;margin:0;padding-left:0;list-style:none}
-.cond li{margin:3px 0}
-.cond b{color:var(--ink2);font-weight:600}
 .chart{position:relative;width:100%;min-width:0}
 .chart svg{display:block;width:100%;height:auto}
 /* Long-press on a chart shows its tooltip instead of selecting the page text. */
@@ -183,24 +179,264 @@ footer b{color:var(--ink)}
 .rtag.dispo{color:var(--up-text);border-color:var(--up)}
 .rtag.attn{color:var(--warn-text);border-color:var(--warn)}
 .rtag.exr{color:var(--ink2);border-color:var(--axis)}
-.trade-form{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px 12px;align-items:end;margin:12px 0}
-.trade-form label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--ink2);min-width:0}
-.trade-form .wide{grid-column:span 2}
-.trade-form button{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
-.trade-form input,.trade-form select{width:100%}
-td .del{min-height:32px;padding:4px 10px;font-size:12px}
-.card .pnl{font-size:13px;margin:4px 0}
-@media (max-width:640px){.trade-form .wide{grid-column:auto}}
 @media (max-width:640px){.wrap{padding:24px 16px 40px}h1{font-size:24px}.top{align-items:flex-start;gap:18px}.top>div{min-width:0;max-width:100%}.controls{gap:8px}.treemap{height:380px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{padding:14px}.kpi .val{font-size:21px}.status{text-align:left}.panel{padding:18px 16px}.card{padding:18px}.head{align-items:flex-start}.scroll-hint{display:block;margin:8px 0;color:var(--muted);font-size:12px}.tabs{gap:8px}.viewtabs{gap:4px;padding:8px 0}.viewtabs button{padding:9px 10px}.report-meta{gap:8px 16px}.report-meta span{flex:1 1 140px}}
 .status>.status-compact{display:none}
 @media (max-width:480px){.status>span{display:none}.status>.status-compact{display:inline}.status{white-space:nowrap;font-size:10px}.top{gap:8px}.wrap{padding-top:16px}.top .sub{margin-bottom:4px}}
+/* Market dashboard */
+:root{--signal:#2258bd;--lift:0 4px 18px #1a335009}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]){--signal:#91b8ff;--lift:0 4px 18px #02091718}
+}
+:root[data-theme=dark]{--signal:#91b8ff;--lift:0 4px 18px #02091718}
+.wrap{padding-top:22px;max-width:1360px}
+.top{align-items:center;border:0;padding-bottom:12px;gap:10px}
+.top>div:last-child{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:5px 14px}
+.top .status{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:16px;margin:0;font-size:12px}
+.status>span:first-child{display:none}
+.overline{display:flex;align-items:center;gap:9px;color:var(--signal);letter-spacing:1.65px}
+.overline span{color:var(--axis)}
+h1{font-size:26px;margin:4px 0}
+.view-label{margin:0;background:var(--accent-soft);border-color:transparent;color:var(--signal);font-weight:650;white-space:nowrap}
+.private-banner{background:none;border:0;border-radius:0;padding:0;color:var(--ink2);font-size:12px;font-weight:400;margin:0}
+a{color:var(--signal);text-underline-offset:3px}
+.viewtabs{padding:5px 0 0;gap:8px;margin:0 0 18px;border-color:var(--border)}
+.viewtabs button{position:relative;border:0;border-radius:0;min-height:50px;background:transparent;color:var(--ink2);font-weight:600;padding:9px 14px}
+.viewtabs button[aria-pressed=true]{color:var(--signal);background:transparent}
+.viewtabs button[aria-pressed=true]:after{content:"";position:absolute;inset:auto 6px 0;height:3px;background:var(--signal);border-radius:3px}
+.viewtabs button:hover,button:hover{background:var(--surface2);color:var(--signal)}
+.viewtabs button:focus-visible{outline-offset:-3px}
+select,button{min-height:38px;font-size:13px;padding:7px 11px;transition:background .16s,border-color .16s}
+.tabs button[aria-pressed=true]{color:var(--signal);border-color:var(--accent)}
+.kpis{gap:0;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--border);border-radius:15px;background:var(--surface);box-shadow:var(--lift)}
+.kpi{border:none;background:transparent;position:relative;padding:16px 20px}
+.kpi+.kpi:before{content:"";position:absolute;inset:20px auto 20px 0;width:1px;background:var(--grid)}
+.kpi .cap{font-weight:550;font-size:13px}
+.kpi .val{letter-spacing:-.025em;font-size:clamp(19px,2vw,27px);margin:6px 0;font-weight:680}
+.kpi small{font-size:12px;line-height:1.55}
+.kpi small.up{color:var(--up-text)}
+.kpi small.down{color:var(--down-text)}
+.panel{box-shadow:var(--lift);border-radius:15px}
+h2{font-size:19px;letter-spacing:.01em}
+.daily-brief h2{color:var(--signal);font-size:16px}
+.daily-brief ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:brief}
+.daily-brief li{font-size:14px;padding-left:30px;position:relative;counter-increment:brief}
+.daily-brief li:before{position:absolute;left:0;top:1px;content:counter(brief,decimal-leading-zero);color:var(--signal);font-size:13px;font-weight:700}
+.daily-brief{padding:18px 24px}
+.daily-brief small{font-size:12px;color:var(--muted)}
+.market-key{margin:10px 0 18px;padding:0;background:none;border:0}
+#capitalFlow{padding:20px 24px}
+#capitalFlow .detail{margin:3px 0 0}
+#flowPeriods{background:var(--surface2);padding:3px;border-radius:9px;gap:1px}
+#flowPeriods button{background:transparent;color:var(--ink2);border:none;padding:5px 13px;min-height:32px;border-radius:6px}
+#flowPeriods button[aria-pressed=true]{background:var(--surface);color:var(--signal);box-shadow:0 1px 5px #0014321a}
+#flowMotion{display:flex;align-items:center;gap:8px}
+#flowMotion:before{content:"";width:4px;height:10px;border-inline:3px solid currentColor}
+#capitalFlow:has(.paused) #flowMotion:before{width:0;height:0;border:6px solid transparent;border-left:9px solid currentColor;border-right:0}
+#flowMap{display:grid;grid-template-columns:minmax(0,1fr) 148px minmax(0,1fr);align-items:center;position:relative;isolation:isolate;margin:12px 0 16px}
+#flowMap:before{content:"";position:absolute;inset:0 10%;z-index:-1;background:radial-gradient(circle at center,var(--grid) 1px,transparent 1.15px) center/16px 16px;mask-image:radial-gradient(ellipse,black 25%,transparent 72%);opacity:.85}
+.flow-empty{grid-column:1/-1;padding:32px 0;text-align:center;color:var(--ink2)}
+.flow-hub{grid-area:1/2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:148px;height:148px;border:1px solid var(--axis);border-radius:50%;background:radial-gradient(ellipse at top,var(--surface2),var(--surface));box-shadow:0 0 0 7px var(--surface),0 0 0 8px var(--grid),0 0 0 16px color-mix(in srgb,var(--accent) 5%,transparent),0 10px 24px #08274b12;position:relative;z-index:1;margin-top:28px}
+.flow-hub strong{font-size:23px;letter-spacing:-.03em;line-height:1.4}
+.flow-hub span{font-size:14px;font-weight:600}
+.flow-hub small,.flow-caption{font-size:12px;color:var(--ink2)}
+.flow-caption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;padding-top:12px;border-top:1px solid var(--grid)}
+.flow-arm{display:grid;align-items:end;min-width:0;grid-template-columns:minmax(175px,45%) minmax(0,1fr);--flow-color:var(--down);--flow-text:var(--down-text)}
+.flow-arm.sell{grid-area:1/1}
+.flow-arm.buy{grid-area:1/3;--flow-color:var(--up);--flow-text:var(--up-text);grid-template-columns:minmax(0,1fr) minmax(175px,45%)}
+.flow-arm svg{height:250px;width:100%;overflow:visible;stroke:var(--flow-color)}
+.flow-arm.buy svg{grid-area:1/1}
+.flow-arm.buy .flow-list{grid-area:1/2}
+.flow-list{height:278px}
+.flow-title,.flow-label{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.flow-title{height:28px;color:var(--ink2);font-size:12px}
+.flow-title b{color:var(--flow-text);font-size:14px}
+.flow-title b:before{content:"";display:inline-block;border-radius:50%;background:var(--flow-color);width:8px;height:8px;margin-right:7px;vertical-align:1px}
+.flow-label{height:42px;margin:4px 0 8px;border:1px solid var(--border);border-radius:8px;background:var(--surface);font-size:14px;padding:0 12px;cursor:default;position:relative;z-index:1;font-weight:550}
+.flow-label b{color:var(--flow-text);font-size:16px;letter-spacing:-.02em}
+.flow-label:after{content:"";position:absolute;right:-2px;width:4px;height:55%;border-radius:3px;background:var(--flow-color)}
+.buy .flow-label:after{left:-2px}
+.flow-label:hover,.flow-label:focus-visible{border-color:var(--flow-color);background:color-mix(in srgb,var(--flow-color) 6%,var(--surface))}
+.flow-ribbon{opacity:.24}
+.flow-thread{stroke-width:1;opacity:.56}
+.flow-pulse{stroke-width:3;stroke-linecap:round;stroke-dasharray:4 70;animation:capitalRun 2.6s linear infinite}
+.highlight .flow-ribbon{opacity:.53}
+.paused .flow-pulse{animation-play-state:paused;visibility:hidden}
+@keyframes capitalRun{to{stroke-dashoffset:-74}}
+.trend-row{display:grid;grid-template-columns:130px minmax(0,1fr) 104px 104px;align-items:center;gap:10px;font-size:14px;text-align:right;padding:6px 12px;border-top:1px solid var(--grid)}
+.trend-row>:first-child{text-align:left}
+.trend-row:last-child{background:var(--surface2);border-radius:0 0 8px 8px}
+.trend-row small{display:block;color:var(--warn-text)}
+.trend-track{display:flex;justify-content:space-between;height:50px;position:relative;background:linear-gradient(transparent calc(50% - .5px),var(--axis) 50%,transparent calc(50% + .5px))}
+.trend-day{flex:1;text-align:center;position:relative;display:grid;place-items:center;color:var(--axis)}
+.trend-day:hover,.trend-day:focus{background:var(--accent-soft)}
+.trend-day i{position:absolute;width:64%;max-width:28px;top:50%;background:var(--axis);border-radius:2px}
+.trend-day.up i{background:var(--up);top:auto;bottom:50%}
+.trend-day.down i{background:var(--down)}
+.trend-axis{font-size:12px;color:var(--ink2);border:0}
+.trend-axis .trend-track{height:auto;background:none}
+#institutionTrend .detail:last-child{margin:12px 0 0}
+@media(max-width:1020px){
+  .kpi{padding:14px}
+  .flow-arm{grid-template-columns:163px minmax(0,1fr)}
+  .flow-arm.buy{grid-template-columns:minmax(0,1fr) 163px}
+  .flow-label,.flow-label b{font-size:13px;padding:0 6px}
+  .flow-label b{padding:0}
+  .viewtabs{gap:1px}
+  .viewtabs button{padding-inline:10px}
+  .daily-brief ul{display:block}
+  .trend-row{grid-template-columns:99px minmax(0,1fr) 82px 82px;font-size:13px;padding:6px 0}
+}
+@media(max-width:810px){
+  .kpis{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .kpi{grid-column:span 2}
+  .kpi:nth-child(n+4){grid-column:span 3;border-top:1px solid var(--grid);border-radius:0}
+  .kpi:nth-child(4):before{display:none}
+  .top>div:last-child{display:flex;flex-wrap:wrap;gap:5px 10px}
+  .top .status{justify-content:flex-start}
+  .viewtabs{margin-bottom:12px}
+  .flow-label{flex-direction:column;align-items:flex-start;justify-content:center;line-height:1.25;gap:2px}
+  .flow-arm{grid-template-columns:120px minmax(0,1fr)}
+  .flow-arm.buy{grid-template-columns:minmax(0,1fr) 120px}
+}
+@media(max-width:640px){
+  .wrap{padding:14px 12px 48px}
+  .top .sub{display:none}
+  .top h1{font-size:22px;margin-bottom:0}
+  .overline{font-size:10px}
+  .overline svg{width:27px}
+  .top .controls{gap:6px}
+  .top .date-control{gap:4px}
+  .private-banner{line-height:1.45}
+  .top select,.top button{padding-inline:7px}
+  .viewtabs button{min-height:44px}
+  .kpis{grid-template-columns:1fr 1fr;gap:0}
+  .kpi,.kpi:nth-child(n+4){grid-column:auto;padding:10px 12px}
+  .kpi:nth-child(3){border-top:1px solid var(--border);border-radius:0}
+  .kpi:nth-child(odd):before{display:none}
+  .kpi:nth-child(4):before{display:block}
+  .kpi:last-child{grid-column:1/-1;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 12px}
+  .kpi .cap{font-size:12px}
+  .kpi .val{margin:3px 0}
+  .kpi small{font-size:11px}
+  .panel,.daily-brief,#capitalFlow{padding:16px 14px}
+  #flowMap{grid-template-columns:1fr 1fr;gap:6px 10px}
+  #flowMap:after{content:"";position:absolute;left:50%;bottom:80px;height:90px;width:3px;background:var(--axis);border-radius:2px}
+  .flow-hub{grid-area:1/1/2/3;margin:6px 0 0;flex-direction:row;gap:8px;width:100%;height:auto;flex-wrap:wrap;background:var(--surface2);border:0;border-radius:8px;box-shadow:none;padding:6px}
+  .flow-hub strong{font-size:18px}
+  .flow-hub span,.flow-hub small{font-size:12px}
+  .flow-arm.sell{grid-area:2/1}
+  .flow-arm.buy{grid-area:2/2}
+  .flow-arm{grid-template-columns:68% minmax(0,1fr)}
+  .flow-arm.buy{grid-template-columns:minmax(0,1fr) 68%}
+  .flow-arm svg{overflow:hidden}
+  .flow-label{font-size:12px;letter-spacing:-.03em;padding:0 4px}
+  .flow-label span{overflow-wrap:anywhere;line-height:1.12}
+  .flow-pulse{stroke-dasharray:12 62}
+  .flow-caption{font-size:11px}
+  #flowPeriods button{padding:6px 9px}
+  #flowMotion{padding:6px 8px}
+  .trend-row{grid-template-columns:minmax(0,1fr) 72px 82px;gap:2px;font-size:12px}
+  .trend-row small{display:inline;margin-left:4px}
+  .trend-row .trend-track{grid-area:2/1/3/-1;height:38px}
+  .trend-row.trend-axis .trend-track{height:auto}
+}
+@media(max-width:375px){.flow-label{font-size:11px}.flow-title span{display:none}.flow-hub{gap:4px}.view-label{font-size:11px;padding-inline:6px}}
+@media(min-width:1021px) and (max-height:800px){
+  .wrap{padding-top:12px}
+  .top{padding:0 0 6px}
+  .top .sub{display:none}
+  .viewtabs{padding-top:0;margin-bottom:12px}
+  .viewtabs button{min-height:42px}
+  .kpis{margin-bottom:12px}
+  .kpi{padding:12px 18px}
+  .kpi .val{margin:4px 0}
+  #capitalFlow{padding-block:16px}
+  #flowMap{margin:6px 0 8px}
+}
+
+.data-detail{margin-top:16px;border-top:1px solid var(--grid);padding-top:12px}
+.data-detail>summary{cursor:pointer;color:var(--signal);font-size:14px;font-weight:650}
+.data-detail[open]>summary{margin-bottom:12px}
+.data-detail a,.link-reading a{color:var(--signal)}
+#retailOverview,#retailGuide{overflow-wrap:anywhere;margin:12px 0 16px}
+#retailOverview .rg-cards{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:12px}
+#retailOverview .rg-card{display:grid;gap:5px;align-content:space-between;padding:14px 16px;background:var(--surface2);border-radius:12px;font-size:13px;color:var(--ink2)}
+#retailOverview .rg-card strong{display:block;color:var(--ink);font-size:clamp(20px,2vw,25px);line-height:1.3}
+#retailOverview .rg-share{position:relative;background:var(--grid);margin:4px 0;height:7px;border-radius:4px}
+#retailOverview .rg-share i{display:block;height:100%;background:var(--accent);border-radius:4px}
+#retailOverview .rg-share b{position:absolute;height:15px;width:2px;top:-4px;background:var(--ink);box-shadow:0 0 0 1px var(--surface2)}
+#retailOverview .rg-context{font-size:13px;color:var(--ink2);margin:10px 0 0}
+#retailOverview .rg-warning{display:block;margin-top:4px;font-weight:550;color:var(--warn-text)}
+#retailGuide .rg-brief{border-radius:8px;padding:12px 16px;background:var(--accent-soft);font-size:14px;margin:0 0 16px}
+#retailGuide .head strong{font-size:14px}
+#retailGuide .rg-layout{display:grid;align-items:center;grid-template-columns:20% minmax(0,1fr) minmax(0,1fr) 14px;gap:clamp(8px,3vw,38px);padding:7px 12px;font-size:13px}
+#retailGuide .rg-axis{background:var(--surface2);color:var(--ink2);font-size:12px;border-radius:7px}
+#retailGuide details{margin:0;padding:0;border:0;border-bottom:1px solid var(--grid)}
+#retailGuide summary{cursor:pointer;line-height:1.4;min-height:46px;list-style:none}
+#retailGuide summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#retailGuide summary:after{content:"";border:solid var(--ink2);border-width:0 1.5px 1.5px 0;width:6px;height:6px;transform:rotate(45deg);justify-self:center}
+#retailGuide summary::-webkit-details-marker{display:none}
+#retailGuide details[open] summary:after{transform:rotate(225deg)}
+#retailGuide summary:hover,#retailGuide details[open]{background:var(--surface2)}
+#retailGuide .rg-name{font-weight:600}
+#retailGuide .rg-name small{display:inline-block;margin-left:8px;color:var(--ink2);font-size:11px;font-weight:400}
+#retailGuide .rg-value{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 86px;gap:6px;text-align:right}
+#retailGuide .rg-track{position:relative;display:block;height:10px;border-radius:3px;background:var(--grid)}
+#retailGuide .rg-track i{display:block;height:100%;background:var(--accent);border-radius:3px}
+#retailGuide .rg-center{background:var(--surface2)}
+#retailGuide .rg-center:after{content:"";position:absolute;width:1px;background:var(--axis);height:18px;top:-4px;left:50%}
+#retailGuide .rg-center i{position:absolute;height:100%;border-radius:0 3px 3px 0}
+#retailGuide .rg-center i.up{left:50%;background:var(--up)}
+#retailGuide .rg-center i.down{right:50%;background:var(--down);border-radius:3px 0 0 3px}
+#retailGuide .rg-detail{display:flex;flex-wrap:wrap;gap:4px 20px;padding:8px 12px 12px;font-size:13px}
+#retailGuide .rg-more{display:block;margin:12px auto;color:var(--signal)}
+@media(max-width:820px){
+  #retailOverview .rg-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #retailOverview .rg-card{padding:10px 12px;font-size:12px}
+  #retailOverview .rg-margin{grid-column:1/-1}
+  #retailGuide .rg-name small{display:block;margin:2px 0 0}
+  #retailGuide .rg-layout{grid-template-columns:26% minmax(0,1fr) minmax(0,1fr) 10px;gap:10px;padding:8px 4px;font-size:12px}
+  #retailGuide .rg-value{grid-template-columns:1fr;text-align:center;gap:6px}
+  #retailGuide .rg-track{height:8px}
+  #retailGuide .rg-center:after{height:14px;top:-3px}
+  #retailGuide .rg-axis span:not(:first-child){text-align:center;font-size:11px}
+}
+
+#institutionGuide{margin:14px 0 16px;overflow-wrap:anywhere}
+#institutionGuide:empty{display:none}
+#institutionGuide .ig-head{display:flex;align-items:center;flex-wrap:wrap;gap:5px 14px;font-size:14px;font-weight:600}
+#institutionGuide .ig-head strong{font-size:19px;line-height:1.35}
+#institutionGuide .ig-key{color:var(--ink2);font-size:13px;font-weight:400}
+#institutionGuide .ig-gap{color:var(--warn-text);margin:6px 0 0;font-size:13px}
+#institutionGuide .ig-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:10px;background:var(--surface2);border-radius:10px;padding:14px 0}
+#institutionGuide .ig-grid>div{padding:0 18px}
+#institutionGuide .ig-grid>div+div{border-left:1px solid var(--axis)}
+#institutionGuide h3{display:flex;align-items:center;flex-wrap:wrap;gap:3px 8px;color:var(--signal);font-size:14px;line-height:1.5;margin:0}
+#institutionGuide .ig-grid p{font-size:14px;margin:4px 0 0}
+#institutionGuide .ig-strip{display:inline-flex;gap:3px}
+#institutionGuide .ig-strip span{display:grid;place-items:center;width:18px;height:18px;font-size:13px;line-height:1;background:color-mix(in srgb,currentColor 9%,var(--surface));border-radius:4px}
+#institutionGuide .ig-help{font-size:14px;margin-top:6px}
+#institutionGuide .ig-help summary{width:fit-content;padding:5px 0;color:var(--signal);cursor:pointer;font-weight:600}
+#institutionGuide .ig-help p{margin:4px 0;padding-left:14px;border-left:2px solid var(--axis)}
+@media(max-width:900px){
+  #institutionGuide .ig-grid{grid-template-columns:1fr;padding:0 14px}
+  #institutionGuide .ig-grid>div{padding:10px 0}
+  #institutionGuide .ig-grid>div+div{border-left:none;border-top:1px solid var(--grid)}
+  #institutionGuide .ig-key{width:100%}
+}
+
+
+
+
+
+
 </style>
 </head>
 <body>
 <main class="wrap">
   <header class="top">
     <div>
-      <div class="overline">TW EQUITY · CAPITAL FLOW</div>
+      <div class="overline"><svg width="35" height="24" viewBox="0 0 35 24" fill="none" aria-hidden="true"><path d="M1 4H7C17 4 17 20 28 20H34M1 12H34M1 20H7C17 20 17 4 28 4H34" stroke="currentColor" stroke-width="2.6"/></svg>TW EQUITY <span>/</span> CAPITAL FLOW</div>
       <h1>台股全市場資金流向</h1>
       <p class="sub">上市＋上櫃普通股｜產業成交熱度、漲跌與輪動</p>
     </div>
@@ -216,7 +452,6 @@ td .del{min-height:32px;padding:4px 10px;font-size:12px}
     </div>
   </header>
 
-  <p class="private-banner" id="privateBanner" hidden>自己看 · 僅限本機。這份頁面包含私人筆記條件與候選歷史表現；分享時請使用公開網站。</p>
 
   <nav class="viewtabs" id="viewTabs" aria-label="頁面功能">
     <button type="button" data-view="overview" aria-pressed="true">總覽</button>
@@ -224,15 +459,28 @@ td .del{min-height:32px;padding:4px 10px;font-size:12px}
     <button type="button" data-view="industry" aria-pressed="false">產業</button>
     <button type="button" data-view="institution" aria-pressed="false">法人籌碼</button>
     <button type="button" data-view="retail" aria-pressed="false">融資當沖</button>
-    
-    <button type="button" data-view="tracking" aria-pressed="false">個股追蹤</button>
+
   </nav>
 
   <div class="view" id="view-overview">
-  
-  <p class="notice">成交值 ≠ 法人淨買超 ≠ 資金淨流入。顏色照台股習慣：紅＝上漲、綠＝下跌；數字都附 ▲▼ 與正負號。</p>
-
   <section class="kpis" id="kpis" aria-label="大盤摘要"></section>
+  <section class="panel lead-chart" id="capitalFlow">
+    <div class="head">
+      <div><h2>產業資金流向</h2><p class="detail">三大法人買賣超估算 · 上市及上櫃普通股 · 億元</p></div>
+      <div class="controls">
+        <div class="tabs" role="group" id="flowPeriods" aria-label="產業流向期間">
+          <button type="button" value="1" aria-pressed="true">當日</button>
+          <button type="button" value="5" aria-pressed="false">近 5 日</button>
+          <button type="button" value="20" aria-pressed="false">近 20 日</button>
+        </div>
+        <button id="flowMotion" type="button">暫停動畫</button>
+      </div>
+    </div>
+    <div id="flowMap"></div>
+    <div class="flow-caption"><span id="flowCoverage" aria-live="polite"></span><span>淨股數乘收盤價估算。線越寬，買賣超金額越大。無法確認資金是否在兩個產業間移轉。</span></div>
+  </section>
+
+  <p class="notice market-key">成交值、法人淨買超和資金淨流入的意義不同。紅色表示上漲或買超，綠色表示下跌或賣超。</p>
 
   <section class="panel">
     <h2>今日重點</h2>
@@ -292,9 +540,9 @@ td .del{min-height:32px;padding:4px 10px;font-size:12px}
 
   </section>
 
-  
-  
-  
+
+
+
   </div>
 
   <div class="view" id="view-industry">
@@ -400,7 +648,7 @@ td .del{min-height:32px;padding:4px 10px;font-size:12px}
 
   <section class="panel" id="driverPanel" hidden>
     <div class="head">
-      <h2>外部驅動（自己看）</h2>
+      <h2>外部驅動</h2>
     </div>
     <p class="detail">外部指標（原油、訂單、景氣等）與官方類股報酬指數相對加權報酬指數的同期關係，僅為描述統計，不是訊號也不是買賣建議。點選一列展開圖表。</p>
     <div class="notice sector-error" id="driverError" hidden></div>
@@ -426,6 +674,22 @@ td .del{min-height:32px;padding:4px 10px;font-size:12px}
   </div>
 
   <div class="view" id="view-institution">
+  <section class="panel lead-chart" id="institutionTrend" hidden>
+    <div class="head">
+      <h2>法人每日買賣超</h2>
+      <div class="controls">
+        <select id="trendMarket" aria-label="法人市場"><option value="listed">上市</option><option value="otc">上櫃</option></select>
+        <select id="trendCategory" aria-label="法人商品類型">
+          <option value="active_etf">主動式 ETF</option><option value="stock">個股</option>
+          <option value="other_etf">其他 ETF</option><option value="other">其他</option>
+        </select>
+      </div>
+    </div>
+    <div id="institutionGuide" aria-live="polite"></div>
+    <p id="trendRange" class="detail"></p>
+    <div id="trendRows"></div>
+    <p class="detail">每日淨股數乘收盤價估算，紅柱買超、綠柱賣超。各列獨立縮放，單位為億元。缺價只計可估算列，缺日不計期間合計。點選柱子可查看當日金額。</p>
+  </section>
   <section class="panel" id="institutionSplitPanel">
     <h2>法人買賣超拆分：個股與 ETF</h2>
     <p class="notice">金額以股數 × 收盤價估算；ETF 申購套利（賣出溢價 ETF、盤後以淨值申購）會讓自營商避險在 ETF 上出現大額賣超，不代表對個股的看法；描述統計，不是訊號</p>
@@ -487,7 +751,10 @@ td .del{min-height:32px;padding:4px 10px;font-size:12px}
   <div class="view" id="view-retail">
   <section class="panel" id="retailPanel" hidden>
     <h2>融資融券與當沖</h2>
-    <p class="detail" id="retailNote"></p>
+    <div id="retailOverview"></div>
+    <details class="data-detail"><summary>融資、融券和當沖怎麼算</summary>
+      <p class="detail" id="retailNote"></p>
+    </details>
     <div class="legend" id="retailLegend"></div>
     <div class="chart" id="retailChart"></div>
     <div id="retailListBlock" hidden>
@@ -499,45 +766,23 @@ td .del{min-height:32px;padding:4px 10px;font-size:12px}
           <button type="button" data-list="daytrade" aria-pressed="false">當沖比最高</button>
         </div>
       </div>
-      <p class="detail" id="retailListNote"></p>
-      <p class="scroll-hint">表格可左右滑動 →</p>
-      <div class="scroll"><table id="retailTable"></table></div>
+      <div id="retailGuide"></div>
+      <details class="data-detail"><summary>查看個股明細與計算方式</summary>
+        <p class="detail" id="retailListNote"></p>
+        <p class="scroll-hint">表格可左右滑動 →</p>
+        <div class="scroll"><table id="retailTable"></table></div>
+      </details>
     </div>
   </section>
   </div>
 
-  
 
-  <div class="view" id="view-tracking">
-  <section class="panel" id="trackingPanel" hidden>
-    <h2>個股追蹤</h2>
-    <p class="detail" id="trackingNote"></p>
-    <form class="trade-form" id="tradeForm" autocomplete="off" hidden>
-      <label>日期<input type="date" name="date" required></label>
-      <label>代號<input name="symbol" maxlength="6" required placeholder="例如 2330"></label>
-      <label>買賣<select name="side"><option value="buy">買進</option><option value="sell">賣出</option></select></label>
-      <label>股數<input name="shares" type="number" min="1" step="1" inputmode="numeric" required placeholder="1000"></label>
-      <label>成交價<input name="price" type="number" min="0" step="any" inputmode="decimal" required></label>
-      <label>費用（元，可空）<input name="fee" type="number" min="0" step="any" inputmode="decimal" placeholder="手續費＋稅"></label>
-      <label>類型<select name="mode"><option value="">未指定</option><option value="swing">波段</option><option value="intraday">當沖</option><option value="long_term">長期</option></select></label>
-      <label class="wide">備註（可空）<input name="note" maxlength="200" placeholder="理由、心得"></label>
-      <button type="submit">記一筆</button>
-    </form>
-    <p class="gap" id="tradeStatus" role="status" aria-live="polite"></p>
-    <div class="cards" id="trackingCards"></div>
-    <div class="head">
-      <h3 id="tradeTitle">交易紀錄</h3>
-      <button type="button" id="tradeFilterClear" hidden>顯示全部</button>
-    </div>
-    <p class="scroll-hint">表格可左右滑動 →</p>
-    <div class="scroll"><table id="tradeTable"></table></div>
-  </section>
-  </div>
+
 
   <footer id="footer"></footer>
 </main>
 <div class="tip" id="tip" role="tooltip" hidden></div>
-<script type="application/json" id="payload">{"archive": ["2026-11-26", "2026-11-25", "2026-11-16", "2026-11-13", "2026-11-11", "2026-11-10", "2026-11-09", "2026-11-06", "2026-11-05", "2026-11-02", "2026-10-30", "2026-10-29", "2026-10-28", "2026-10-27", "2026-10-22", "2026-10-21", "2026-10-20", "2026-10-19"], "breadth": {"down": 632, "flat": 199, "up": 1120}, "company_list_date": "2026-10-18", "date": "2026-10-21", "fetch_missing": {}, "gaps": [], "generated_at": "2026-10-21T23:34+08:00", "industries": [{"down": 59, "flat": 11, "group": "electronic", "institution_value_100m": -178.26, "institution_value_5d_100m": -1043.48, "marketcap_share_pct": 10.75, "n_stocks": 209, "name": "電子零組件", "return_1d_pct": 1.8, "return_20d_pct": 3.42, "return_5d_pct": -6.92, "turnover_100m": 3152.3, "turnover_share_avg20_pct": 25.83, "turnover_share_deviation_pp": 4.81, "turnover_share_pct": 30.65, "up": 139}, {"down": 22, "flat": 13, "group": "electronic", "institution_value_100m": -20.65, "institution_value_5d_100m": -3006.38, "marketcap_share_pct": 54.11, "n_stocks": 206, "name": "半導體業", "return_1d_pct": 1.09, "return_20d_pct": -3.33, "return_5d_pct": -4.1, "turnover_100m": 3151.4, "turnover_share_avg20_pct": 38.77, "turnover_share_deviation_pp": -8.13, "turnover_share_pct": 30.64, "up": 171}, {"down": 36, "flat": 7, "group": "electronic", "institution_value_100m": 50.64, "institution_value_5d_100m": 31.78, "marketcap_share_pct": 1.77, "n_stocks": 116, "name": "光電業", "return_1d_pct": 3.19, "return_20d_pct": 4.62, "return_5d_pct": -3.15, "turnover_100m": 823.7, "turnover_share_avg20_pct": 7.79, "turnover_share_deviation_pp": 0.22, "turnover_share_pct": 8.01, "up": 73}, {"down": 38, "flat": 8, "group": "electronic", "institution_value_100m": 34.81, "institution_value_5d_100m": 40.21, "marketcap_share_pct": 5.33, "n_stocks": 109, "name": "電腦及週邊設備", "return_1d_pct": 0.18, "return_20d_pct": -2.94, "return_5d_pct": -2.22, "turnover_100m": 743.0, "turnover_share_avg20_pct": 5.5, "turnover_share_deviation_pp": 1.72, "turnover_share_pct": 7.22, "up": 63}, {"down": 23, "flat": 7, "group": "electronic", "institution_value_100m": 31.8, "institution_value_5d_100m": -96.76, "marketcap_share_pct": 4.07, "n_stocks": 93, "name": "其他電子業", "return_1d_pct": 2.34, "return_20d_pct": -2.99, "return_5d_pct": -2.48, "turnover_100m": 510.4, "turnover_share_avg20_pct": 4.62, "turnover_share_deviation_pp": 0.34, "turnover_share_pct": 4.96, "up": 63}, {"down": 8, "flat": 3, "group": "other", "institution_value_100m": 94.46, "institution_value_5d_100m": -199.82, "marketcap_share_pct": 2.22, "n_stocks": 25, "name": "塑膠工業", "return_1d_pct": 6.5, "return_20d_pct": 27.23, "return_5d_pct": -9.21, "turnover_100m": 458.2, "turnover_share_avg20_pct": 3.23, "turnover_share_deviation_pp": 1.23, "turnover_share_pct": 4.45, "up": 14}, {"down": 20, "flat": 11, "group": "electronic", "institution_value_100m": -39.83, "institution_value_5d_100m": 10.65, "marketcap_share_pct": 2.76, "n_stocks": 91, "name": "通信網路業", "return_1d_pct": -1.04, "return_20d_pct": 0.24, "return_5d_pct": -2.83, "turnover_100m": 423.6, "turnover_share_avg20_pct": 4.23, "turnover_share_deviation_pp": -0.11, "turnover_share_pct": 4.12, "up": 60}, {"down": 3, "flat": 1, "group": "other", "institution_value_100m": 67.93, "institution_value_5d_100m": 198.34, "marketcap_share_pct": 8.4, "n_stocks": 40, "name": "金融保險", "return_1d_pct": 2.53, "return_20d_pct": 2.78, "return_5d_pct": 0.95, "turnover_100m": 222.1, "turnover_share_avg20_pct": 1.91, "turnover_share_deviation_pp": 0.25, "turnover_share_pct": 2.16, "up": 36}, {"down": 37, "flat": 11, "group": "other", "institution_value_100m": 14.7, "institution_value_5d_100m": 6.91, "marketcap_share_pct": 1.17, "n_stocks": 99, "name": "電機機械", "return_1d_pct": 1.89, "return_20d_pct": -2.23, "return_5d_pct": -3.8, "turnover_100m": 199.2, "turnover_share_avg20_pct": 1.8, "turnover_share_deviation_pp": 0.13, "turnover_share_pct": 1.94, "up": 51}, {"down": 3, "flat": 1, "group": "other", "institution_value_100m": -14.16, "institution_value_5d_100m": -18.55, "marketcap_share_pct": 0.13, "n_stocks": 5, "name": "玻璃陶瓷", "return_1d_pct": -0.25, "return_20d_pct": 13.34, "return_5d_pct": 0.42, "turnover_100m": 105.8, "turnover_share_avg20_pct": 0.46, "turnover_share_deviation_pp": 0.57, "turnover_share_pct": 1.03, "up": 1}, {"down": 7, "flat": 4, "group": "other", "institution_value_100m": 0.94, "institution_value_5d_100m": -4.63, "marketcap_share_pct": 0.4, "n_stocks": 42, "name": "化學工業", "return_1d_pct": 1.31, "return_20d_pct": 4.62, "return_5d_pct": -3.89, "turnover_100m": 83.4, "turnover_share_avg20_pct": 0.8, "turnover_share_deviation_pp": 0.01, "turnover_share_pct": 0.81, "up": 31}, {"down": 13, "flat": 2, "group": "other", "institution_value_100m": -1.24, "institution_value_5d_100m": 48.0, "marketcap_share_pct": 1.31, "n_stocks": 32, "name": "航運業", "return_1d_pct": -0.19, "return_20d_pct": 0.9, "return_5d_pct": -3.14, "turnover_100m": 72.6, "turnover_share_avg20_pct": 0.86, "turnover_share_deviation_pp": -0.15, "turnover_share_pct": 0.71, "up": 17}, {"down": 53, "flat": 25, "group": "other", "institution_value_100m": 7.28, "institution_value_5d_100m": 20.69, "marketcap_share_pct": 1.02, "n_stocks": 154, "name": "生技醫療", "return_1d_pct": 1.09, "return_20d_pct": -3.75, "return_5d_pct": -1.74, "turnover_100m": 48.9, "turnover_share_avg20_pct": 0.67, "turnover_share_deviation_pp": -0.2, "turnover_share_pct": 0.48, "up": 76}, {"down": 6, "flat": 1, "group": "other", "institution_value_100m": 12.67, "institution_value_5d_100m": 18.76, "marketcap_share_pct": 0.72, "n_stocks": 12, "name": "油電燃氣", "return_1d_pct": 2.46, "return_20d_pct": 22.68, "return_5d_pct": -7.79, "turnover_100m": 43.7, "turnover_share_avg20_pct": 0.41, "turnover_share_deviation_pp": 0.01, "turnover_share_pct": 0.43, "up": 5}, {"down": 31, "flat": 7, "group": "other", "institution_value_100m": 1.41, "institution_value_5d_100m": 12.76, "marketcap_share_pct": 0.59, "n_stocks": 91, "name": "其他", "return_1d_pct": 0.36, "return_20d_pct": -1.15, "return_5d_pct": -0.79, "turnover_100m": 39.9, "turnover_share_avg20_pct": 0.49, "turnover_share_deviation_pp": -0.1, "turnover_share_pct": 0.39, "up": 53}, {"down": 9, "flat": 1, "group": "electronic", "institution_value_100m": 9.24, "institution_value_5d_100m": 4.36, "marketcap_share_pct": 0.64, "n_stocks": 38, "name": "電子通路業", "return_1d_pct": 1.64, "return_20d_pct": 2.84, "return_5d_pct": -2.54, "turnover_100m": 37.7, "turnover_share_avg20_pct": 0.52, "turnover_share_deviation_pp": -0.15, "turnover_share_pct": 0.37, "up": 28}, {"down": 18, "flat": 8, "group": "other", "institution_value_100m": 2.89, "institution_value_5d_100m": 32.39, "marketcap_share_pct": 0.56, "n_stocks": 48, "name": "鋼鐵工業", "return_1d_pct": 0.32, "return_20d_pct": 4.81, "return_5d_pct": 0.62, "turnover_100m": 26.3, "turnover_share_avg20_pct": 0.26, "turnover_share_deviation_pp": -0.0, "turnover_share_pct": 0.26, "up": 22}, {"down": 10, "flat": 3, "group": "electronic", "institution_value_100m": 1.5, "institution_value_5d_100m": 6.65, "marketcap_share_pct": 0.15, "n_stocks": 45, "name": "資訊服務業", "return_1d_pct": 1.31, "return_20d_pct": 2.49, "return_5d_pct": 0.07, "turnover_100m": 17.7, "turnover_share_avg20_pct": 0.18, "turnover_share_deviation_pp": -0.01, "turnover_share_pct": 0.17, "up": 32}, {"down": 18, "flat": 9, "group": "other", "institution_value_100m": 0.03, "institution_value_5d_100m": 7.23, "marketcap_share_pct": 0.44, "n_stocks": 44, "name": "汽車工業", "return_1d_pct": -0.33, "return_20d_pct": -1.67, "return_5d_pct": -2.23, "turnover_100m": 14.1, "turnover_share_avg20_pct": 0.2, "turnover_share_deviation_pp": -0.06, "turnover_share_pct": 0.14, "up": 17}, {"down": 22, "flat": 5, "group": "other", "institution_value_100m": 0.15, "institution_value_5d_100m": 2.5, "marketcap_share_pct": 0.27, "n_stocks": 44, "name": "綠能環保", "return_1d_pct": 0.61, "return_20d_pct": -6.21, "return_5d_pct": -3.86, "turnover_100m": 14.1, "turnover_share_avg20_pct": 0.23, "turnover_share_deviation_pp": -0.09, "turnover_share_pct": 0.14, "up": 17}, {"down": 13, "flat": 3, "group": "other", "institution_value_100m": -0.84, "institution_value_5d_100m": 14.42, "marketcap_share_pct": 0.27, "n_stocks": 27, "name": "運動休閒", "return_1d_pct": -0.86, "return_20d_pct": -0.65, "return_5d_pct": -0.83, "turnover_100m": 11.9, "turnover_share_avg20_pct": 0.08, "turnover_share_deviation_pp": 0.04, "turnover_share_pct": 0.12, "up": 11}, {"down": 16, "flat": 6, "group": "other", "institution_value_100m": 1.99, "institution_value_5d_100m": 38.26, "marketcap_share_pct": 0.49, "n_stocks": 34, "name": "食品工業", "return_1d_pct": 0.03, "return_20d_pct": 1.01, "return_5d_pct": -0.61, "turnover_100m": 11.5, "turnover_share_avg20_pct": 0.12, "turnover_share_deviation_pp": -0.0, "turnover_share_pct": 0.11, "up": 12}, {"down": 18, "flat": 5, "group": "other", "institution_value_100m": 1.67, "institution_value_5d_100m": 4.16, "marketcap_share_pct": 0.17, "n_stocks": 39, "name": "數位雲端", "return_1d_pct": 1.04, "return_20d_pct": -1.23, "return_5d_pct": -0.35, "turnover_100m": 11.5, "turnover_share_avg20_pct": 0.09, "turnover_share_deviation_pp": 0.03, "turnover_share_pct": 0.11, "up": 16}, {"down": 1, "flat": 2, "group": "other", "institution_value_100m": 2.04, "institution_value_5d_100m": 10.27, "marketcap_share_pct": 0.23, "n_stocks": 7, "name": "水泥工業", "return_1d_pct": 0.17, "return_20d_pct": 7.81, "return_5d_pct": 0.12, "turnover_100m": 9.8, "turnover_share_avg20_pct": 0.14, "turnover_share_deviation_pp": -0.05, "turnover_share_pct": 0.1, "up": 4}, {"down": 41, "flat": 10, "group": "other", "institution_value_100m": -0.34, "institution_value_5d_100m": 10.24, "marketcap_share_pct": 0.57, "n_stocks": 85, "name": "建材營造", "return_1d_pct": -0.14, "return_20d_pct": -5.41, "return_5d_pct": -1.28, "turnover_100m": 10.6, "turnover_share_avg20_pct": 0.14, "turnover_share_deviation_pp": -0.04, "turnover_share_pct": 0.1, "up": 34}, {"down": 9, "flat": 4, "group": "other", "institution_value_100m": 1.56, "institution_value_5d_100m": 20.12, "marketcap_share_pct": 0.18, "n_stocks": 25, "name": "文化創意業", "return_1d_pct": -0.09, "return_20d_pct": 4.96, "return_5d_pct": -2.97, "turnover_100m": 9.8, "turnover_share_avg20_pct": 0.18, "turnover_share_deviation_pp": -0.08, "turnover_share_pct": 0.1, "up": 12}, {"down": 28, "flat": 8, "group": "other", "institution_value_100m": 0.34, "institution_value_5d_100m": 14.57, "marketcap_share_pct": 0.32, "n_stocks": 52, "name": "紡織纖維", "return_1d_pct": 0.04, "return_20d_pct": 4.11, "return_5d_pct": -2.09, "turnover_100m": 8.8, "turnover_share_avg20_pct": 0.14, "turnover_share_deviation_pp": -0.06, "turnover_share_pct": 0.09, "up": 16}, {"down": 6, "flat": 2, "group": "other", "institution_value_100m": 0.34, "institution_value_5d_100m": -16.16, "marketcap_share_pct": 0.18, "n_stocks": 17, "name": "電器電纜", "return_1d_pct": 0.73, "return_20d_pct": -0.13, "return_5d_pct": -6.6, "turnover_100m": 6.9, "turnover_share_avg20_pct": 0.15, "turnover_share_deviation_pp": -0.08, "turnover_share_pct": 0.07, "up": 9}, {"down": 16, "flat": 6, "group": "other", "institution_value_100m": 0.84, "institution_value_5d_100m": 7.13, "marketcap_share_pct": 0.19, "n_stocks": 34, "name": "居家生活", "return_1d_pct": 0.85, "return_20d_pct": -0.24, "return_5d_pct": 0.09, "turnover_100m": 5.4, "turnover_share_avg20_pct": 0.05, "turnover_share_deviation_pp": -0.0, "turnover_share_pct": 0.05, "up": 12}, {"down": 12, "flat": 1, "group": "other", "institution_value_100m": 0.85, "institution_value_5d_100m": 35.61, "marketcap_share_pct": 0.24, "n_stocks": 18, "name": "貿易百貨", "return_1d_pct": -0.77, "return_20d_pct": 1.45, "return_5d_pct": 0.85, "turnover_100m": 5.3, "turnover_share_avg20_pct": 0.06, "turnover_share_deviation_pp": -0.01, "turnover_share_pct": 0.05, "up": 5}, {"down": 7, "flat": 2, "group": "other", "institution_value_100m": -0.15, "institution_value_5d_100m": 7.56, "marketcap_share_pct": 0.13, "n_stocks": 11, "name": "橡膠工業", "return_1d_pct": -0.47, "return_20d_pct": 3.39, "return_5d_pct": -0.87, "turnover_100m": 3.3, "turnover_share_avg20_pct": 0.04, "turnover_share_deviation_pp": -0.01, "turnover_share_pct": 0.03, "up": 2}, {"down": 25, "flat": 8, "group": "other", "institution_value_100m": -0.06, "institution_value_5d_100m": 4.73, "marketcap_share_pct": 0.13, "n_stocks": 48, "name": "觀光餐旅", "return_1d_pct": -0.21, "return_20d_pct": 0.31, "return_5d_pct": -0.29, "turnover_100m": 2.1, "turnover_share_avg20_pct": 0.02, "turnover_share_deviation_pp": -0.0, "turnover_share_pct": 0.02, "up": 15}, {"down": 4, "flat": 2, "group": "other", "institution_value_100m": -0.23, "institution_value_5d_100m": 0.2, "marketcap_share_pct": 0.08, "n_stocks": 7, "name": "造紙工業", "return_1d_pct": -0.33, "return_20d_pct": -2.19, "return_5d_pct": -2.78, "turnover_100m": 1.0, "turnover_share_avg20_pct": 0.01, "turnover_share_deviation_pp": -0.0, "turnover_share_pct": 0.01, "up": 1}, {"down": 0, "flat": 2, "group": "other", "institution_value_100m": -0.0, "institution_value_5d_100m": -0.0, "marketcap_share_pct": 0.0, "n_stocks": 4, "name": "農業科技", "return_1d_pct": 0.34, "return_20d_pct": -0.22, "return_5d_pct": -1.2, "turnover_100m": 0.0, "turnover_share_avg20_pct": 0.0, "turnover_share_deviation_pp": -0.0, "turnover_share_pct": 0.0, "up": 2}], "institution_days": 21, "listed_institutions_100m": {"1d": {"dealer": -135.72, "foreign": 22.39, "total": 14.66, "trust": 127.99}, "20d": {"dealer": -2769.8, "foreign": -7009.47, "total": -8483.6, "trust": 1295.67}, "5d": {"dealer": -2146.52, "foreign": -5027.46, "total": -6229.03, "trust": 944.95}}, "notes": [], "ordinary_turnover_100m": 10286.0, "ordinary_turnover_by_market_100m": {"上市": 8142.0, "上櫃": 2144.0}, "public_candidates": {"evaluated_count": 1979, "items": [{"breakout_score": 61.25, "change_pct": 2.87, "close": 93.3, "final_score": 86.78, "industry": "鋼鐵工業", "institution_5d_lots": 2024, "institution_lots": 704, "market": "上市", "missing": ["隔日續量", "族群確認", "族群同步起動", "相對強度改善"], "name": "東和鋼鐵", "provisional": true, "rank": 1, "risks": ["RSI 偏熱（中）"], "setup_score": 80.0, "state": "準備就緒", "supports": ["均線排列向上（強）", "量能起動（強）", "底部整理完整（強）", "接近 60 日前高（強）", "突破前高（中）", "突破有量（中）", "收盤強勢（強）", "法人籌碼累積（強）"], "symbol": "2006", "tier": "B", "turnover_100m": 2.33}, {"breakout_score": 61.25, "change_pct": 4.47, "close": 74.8, "final_score": 83.78, "industry": "金融保險", "institution_5d_lots": 32710, "institution_lots": 13084, "market": "上市", "missing": ["隔日續量", "族群確認", "族群同步起動", "相對強度改善"], "name": "中信金", "provisional": true, "rank": 2, "risks": ["RSI 偏熱（中）"], "setup_score": 77.0, "state": "準備就緒", "supports": ["均線排列向上（強）", "量能起動（強）", "底部整理完整（強）", "接近 60 日前高（強）", "突破前高（中）", "突破有量（中）", "收盤強勢（強）", "法人籌碼累積（強）"], "symbol": "2891", "tier": "B", "turnover_100m": 32.71}, {"breakout_score": 44.0, "change_pct": 0.0, "close": 105.0, "final_score": 82.98, "industry": "電腦及週邊設備", "institution_5d_lots": 22726, "institution_lots": 4944, "market": "上市", "missing": ["隔日續量", "族群確認", "族群同步起動", "相對強度改善"], "name": "和碩", "provisional": true, "rank": 3, "risks": ["離 20 日線過遠（弱）", "RSI 偏熱（中）", "盤中突破但收盤沒守住"], "setup_score": 77.0, "state": "準備就緒", "supports": ["均線排列向上（強）", "量能起動（強）", "底部整理完整（強）", "接近 60 日前高（強）", "突破有量（強）", "法人籌碼累積（強）"], "symbol": "4938", "tier": "B", "turnover_100m": 32.03}, {"breakout_score": 75.0, "change_pct": 2.86, "close": 270.0, "final_score": 82.56, "industry": "生技醫療", "institution_5d_lots": 326, "institution_lots": 125, "market": "上市", "missing": ["隔日續量", "族群確認", "族群同步起動", "相對強度改善"], "name": "視陽", "provisional": true, "rank": 4, "risks": ["離 20 日線過遠（弱）", "5 日漲幅過大（弱）"], "setup_score": 78.0, "state": "初步突破", "supports": ["均線排列向上（強）", "量能起動（強）", "底部整理完整（強）", "接近 60 日前高（強）", "突破前高（強）", "突破有量（強）", "收盤強勢（強）", "法人籌碼累積（中）"], "symbol": "6782", "tier": "B", "turnover_100m": 2.3}, {"breakout_score": 45.25, "change_pct": -0.31, "close": 32.3, "final_score": 82.5, "industry": "電腦及週邊設備", "institution_5d_lots": 23126, "institution_lots": 1049, "market": "上市", "missing": ["隔日續量", "族群確認", "族群同步起動", "相對強度改善"], "name": "宏碁", "provisional": true, "rank": 5, "risks": [], "setup_score": 75.0, "state": "準備就緒", "supports": ["均線排列向上（強）", "量能起動（強）", "底部整理完整（中）", "接近 60 日前高（強）", "突破前高（中）", "突破有量（中）", "法人籌碼累積（強）"], "symbol": "2353", "tier": "B", "turnover_100m": 6.27}, {"breakout_score": 46.75, "change_pct": 0.3, "close": 165.0, "final_score": 81.8, "industry": "電腦及週邊設備", "institution_5d_lots": 16196, "institution_lots": 167, "market": "上市", "missing": ["隔日續量", "族群確認", "族群同步起動", "相對強度改善"], "name": "微星", "provisional": true, "rank": 6, "risks": ["RSI 過熱（80 以上）"], "setup_score": 77.0, "state": "準備就緒", "supports": ["均線排列向上（強）", "量能起動（強）", "底部整理完整（強）", "接近 60 日前高（強）", "突破前高（中）", "突破有量（中）", "法人籌碼累積（中）"], "symbol": "2377", "tier": "B", "turnover_100m": 13.54}, {"breakout_score": 75.0, "change_pct": 9.98, "close": 220.5, "final_score": 80.2, "industry": "半導體業", "institution_5d_lots": 55, "institution_lots": 79, "market": "上市", "missing": ["隔日續量", "族群確認", "族群同步起動", "相對強度改善"], "name": "暉盛-創", "provisional": true, "rank": 7, "risks": ["漲停追價（強）", "離 20 日線過遠（中）"], "setup_score": 78.0, "state": "初步突破", "supports": ["均線排列向上（強）", "量能起動（強）", "底部整理完整（強）", "接近 60 日前高（強）", "突破前高（強）", "突破有量（強）", "收盤強勢（強）", "法人籌碼累積（中）"], "symbol": "7730", "tier": "B", "turnover_100m": 0.79}, {"breakout_score": 61.25, "change_pct": 3.53, "close": 49.8, "final_score": 79.5, "industry": "金融保險", "institution_5d_lots": 9064, "institution_lots": 5293, "market": "上市", "missing": ["隔日續量", "族群確認", "族群同步起動", "相對強度改善"], "name": "華南金", "provisional": true, "rank": 8, "risks": [], "setup_score": 77.0, "state": "準備就緒", "supports": ["均線排列向上（強）", "量能起動（強）", "底部整理完整（強）", "接近 60 日前高（強）", "突破前高（中）", "突破有量（中）", "收盤強勢（強）"], "symbol": "2880", "tier": "B", "turnover_100m": 8.04}, {"breakout_score": 48.75, "change_pct": 3.87, "close": 590.0, "final_score": 79.5, "industry": "半導體業", "institution_5d_lots": 6847, "institution_lots": 2205, "market": "上市", "missing": ["隔日續量", "族群確認", "族群同步起動", "相對強度改善"], "name": "聯詠", "provisional": true, "rank": 9, "risks": ["盤中突破但收盤沒守住"], "setup_score": 77.0, "state": "準備就緒", "supports": ["均線排列向上（強）", "量能起動（強）", "底部整理完整（強）", "接近 60 日前高（強）", "突破有量（中）", "收盤強勢（中）"], "symbol": "3034", "tier": "B", "turnover_100m": 27.96}, {"breakout_score": 53.0, "change_pct": 3.17, "close": 195.0, "final_score": 79.5, "industry": "電腦及週邊設備", "institution_5d_lots": 29921, "institution_lots": 23988, "market": "上市", "missing": ["隔日續量", "族群確認", "族群同步起動", "相對強度改善"], "name": "緯創", "provisional": true, "rank": 10, "risks": [], "setup_score": 72.0, "state": "準備就緒", "supports": ["均線排列向上（強）", "量能起動（強）", "底部整理完整（強）", "接近 60 日前高（強）", "突破前高（中）", "突破有量（強）", "法人籌碼累積（強）"], "symbol": "3231", "tier": "B", "turnover_100m": 157.06}]}, "stock_count": 1951, "summary": ["上市三大法人合計 +14.66 億（外資 +22.39、投信 +127.99、自營商 −135.72）；近 5 日合計 −6,229 億。", "成交最集中：電子零組件 30.6%＋半導體業 30.6%，合計 61.3%。", "比近 20 日平常更熱：電子零組件（+4.8 個百分點）、電腦及週邊設備（+1.7 個百分點）；更冷：半導體業（−8.1 個百分點）、生技醫療（−0.2 個百分點）。", "今日最強：塑膠工業 +6.5%；最弱：通信網路業 −1.0%（只比成交占比 0.5% 以上的產業）。", "近 5 日最強：金融保險 +0.9%；最弱：塑膠工業 −9.2%（只比成交占比 0.5% 以上的產業）。", "近 20 日最強：塑膠工業 +27.2%；最弱：半導體業 −3.3%（只比成交占比 0.5% 以上的產業）。", "法人估算買超最多：塑膠工業 +94.5 億；賣超最多：電子零組件 −178.3 億（上市櫃合計，淨股數×收盤價估算）。", "普通股上漲 1120 檔、下跌 632 檔、平盤或未成交 199 檔。"], "taiex": {"change_pct": 1.28, "change_points": 594.84, "close": 46887.77}, "top10": [{"change_pct": 0.62, "close": 2420.0, "dealer_lots": -1048, "foreign_lots": -6154, "industry": "半導體業", "institution_20d_lots": -101363, "institution_5d_lots": -64603, "institution_lots": -5804, "institution_value_100m": -140.46, "market": "上市", "name": "台積電", "rank": 1, "symbol": "2330", "trust_lots": 1398, "turnover_100m": 655.2}, {"change_pct": 8.28, "close": 320.5, "dealer_lots": 2174, "foreign_lots": 24165, "industry": "塑膠工業", "institution_20d_lots": 32703, "institution_5d_lots": -33914, "institution_lots": 26525, "institution_value_100m": 85.01, "market": "上市", "name": "南亞", "rank": 2, "symbol": "1303", "trust_lots": 186, "turnover_100m": 393.4}, {"change_pct": -0.24, "close": 4140.0, "dealer_lots": -652, "foreign_lots": -1162, "industry": "半導體業", "institution_20d_lots": -29749, "institution_5d_lots": -11729, "institution_lots": -1646, "institution_value_100m": -68.14, "market": "上市", "name": "聯發科", "rank": 3, "symbol": "2454", "trust_lots": 167, "turnover_100m": 391.0}, {"change_pct": -3.23, "close": 1500.0, "dealer_lots": 113, "foreign_lots": -3857, "industry": "電子零組件", "institution_20d_lots": -4769, "institution_5d_lots": -5063, "institution_lots": -4282, "institution_value_100m": -64.23, "market": "上櫃", "name": "台燿", "rank": 4, "symbol": "6274", "trust_lots": -538, "turnover_100m": 321.1}, {"change_pct": 6.88, "close": 1010.0, "dealer_lots": -203, "foreign_lots": 120, "industry": "半導體業", "institution_20d_lots": 28169, "institution_5d_lots": -4231, "institution_lots": 174, "institution_value_100m": 1.76, "market": "上市", "name": "景碩", "rank": 5, "symbol": "3189", "trust_lots": 258, "turnover_100m": 216.6}, {"change_pct": 4.27, "close": 1100.0, "dealer_lots": 51, "foreign_lots": -1687, "industry": "電子零組件", "institution_20d_lots": 15501, "institution_5d_lots": -11866, "institution_lots": -666, "institution_value_100m": -7.33, "market": "上市", "name": "欣興", "rank": 6, "symbol": "3037", "trust_lots": 970, "turnover_100m": 212.0}, {"change_pct": -4.55, "close": 147.0, "dealer_lots": 221, "foreign_lots": -21516, "industry": "電子零組件", "institution_20d_lots": 2700, "institution_5d_lots": 25337, "institution_lots": -21149, "institution_value_100m": -31.09, "market": "上櫃", "name": "富喬", "rank": 7, "symbol": "1815", "trust_lots": 146, "turnover_100m": 210.2}, {"change_pct": 5.67, "close": 578.0, "dealer_lots": 425, "foreign_lots": 1279, "industry": "電子零組件", "institution_20d_lots": 26538, "institution_5d_lots": -4180, "institution_lots": 2423, "institution_value_100m": 14.01, "market": "上市", "name": "臻鼎-KY", "rank": 8, "symbol": "4958", "trust_lots": 719, "turnover_100m": 199.2}, {"change_pct": 1.25, "close": 1625.0, "dealer_lots": -155, "foreign_lots": -2535, "industry": "電子零組件", "institution_20d_lots": -19738, "institution_5d_lots": -18592, "institution_lots": -2336, "institution_value_100m": -37.96, "market": "上市", "name": "台達電", "rank": 9, "symbol": "2308", "trust_lots": 354, "turnover_100m": 187.1}, {"change_pct": 3.63, "close": 542.0, "dealer_lots": 450, "foreign_lots": 4187, "industry": "電子零組件", "institution_20d_lots": -38695, "institution_5d_lots": -38023, "institution_lots": 4970, "institution_value_100m": 26.94, "market": "上市", "name": "國巨*", "rank": 10, "symbol": "2327", "trust_lots": 334, "turnover_100m": 186.5}], "tpex_index": {"change_pct": 1.94, "change_points": 7.54, "close": 395.42}, "window_days": ["2026-09-18", "2026-09-21", "2026-09-22", "2026-09-23", "2026-09-24", "2026-09-29", "2026-09-30", "2026-10-01", "2026-10-02", "2026-10-05", "2026-10-06", "2026-10-07", "2026-10-08", "2026-10-12", "2026-10-13", "2026-10-14", "2026-10-15", "2026-10-16", "2026-10-19", "2026-10-20", "2026-10-21"]}</script>
+<script type="application/json" id="payload">{"archive": ["2026-12-11", "2026-11-26", "2026-11-25", "2026-11-16", "2026-11-13", "2026-11-11", "2026-11-10", "2026-11-09", "2026-11-06", "2026-11-05", "2026-11-02", "2026-10-30", "2026-10-29", "2026-10-28", "2026-10-27", "2026-10-22", "2026-10-21", "2026-10-20", "2026-10-19"], "breadth": {"down": 632, "flat": 199, "up": 1120}, "company_list_date": "2026-10-18", "date": "2026-10-21", "fetch_missing": {}, "gaps": [], "generated_at": "2026-10-21T23:34+08:00", "industries": [{"down": 59, "flat": 11, "group": "electronic", "institution_value_100m": -178.26, "institution_value_5d_100m": -1043.48, "marketcap_share_pct": 10.75, "n_stocks": 209, "name": "電子零組件", "return_1d_pct": 1.8, "return_20d_pct": 3.42, "return_5d_pct": -6.92, "turnover_100m": 3152.3, "turnover_share_avg20_pct": 25.83, "turnover_share_deviation_pp": 4.81, "turnover_share_pct": 30.65, "up": 139}, {"down": 22, "flat": 13, "group": "electronic", "institution_value_100m": -20.65, "institution_value_5d_100m": -3006.38, "marketcap_share_pct": 54.11, "n_stocks": 206, "name": "半導體業", "return_1d_pct": 1.09, "return_20d_pct": -3.33, "return_5d_pct": -4.1, "turnover_100m": 3151.4, "turnover_share_avg20_pct": 38.77, "turnover_share_deviation_pp": -8.13, "turnover_share_pct": 30.64, "up": 171}, {"down": 36, "flat": 7, "group": "electronic", "institution_value_100m": 50.64, "institution_value_5d_100m": 31.78, "marketcap_share_pct": 1.77, "n_stocks": 116, "name": "光電業", "return_1d_pct": 3.19, "return_20d_pct": 4.62, "return_5d_pct": -3.15, "turnover_100m": 823.7, "turnover_share_avg20_pct": 7.79, "turnover_share_deviation_pp": 0.22, "turnover_share_pct": 8.01, "up": 73}, {"down": 38, "flat": 8, "group": "electronic", "institution_value_100m": 34.81, "institution_value_5d_100m": 40.21, "marketcap_share_pct": 5.33, "n_stocks": 109, "name": "電腦及週邊設備", "return_1d_pct": 0.18, "return_20d_pct": -2.94, "return_5d_pct": -2.22, "turnover_100m": 743.0, "turnover_share_avg20_pct": 5.5, "turnover_share_deviation_pp": 1.72, "turnover_share_pct": 7.22, "up": 63}, {"down": 23, "flat": 7, "group": "electronic", "institution_value_100m": 31.8, "institution_value_5d_100m": -96.76, "marketcap_share_pct": 4.07, "n_stocks": 93, "name": "其他電子業", "return_1d_pct": 2.34, "return_20d_pct": -2.99, "return_5d_pct": -2.48, "turnover_100m": 510.4, "turnover_share_avg20_pct": 4.62, "turnover_share_deviation_pp": 0.34, "turnover_share_pct": 4.96, "up": 63}, {"down": 8, "flat": 3, "group": "other", "institution_value_100m": 94.46, "institution_value_5d_100m": -199.82, "marketcap_share_pct": 2.22, "n_stocks": 25, "name": "塑膠工業", "return_1d_pct": 6.5, "return_20d_pct": 27.23, "return_5d_pct": -9.21, "turnover_100m": 458.2, "turnover_share_avg20_pct": 3.23, "turnover_share_deviation_pp": 1.23, "turnover_share_pct": 4.45, "up": 14}, {"down": 20, "flat": 11, "group": "electronic", "institution_value_100m": -39.83, "institution_value_5d_100m": 10.65, "marketcap_share_pct": 2.76, "n_stocks": 91, "name": "通信網路業", "return_1d_pct": -1.04, "return_20d_pct": 0.24, "return_5d_pct": -2.83, "turnover_100m": 423.6, "turnover_share_avg20_pct": 4.23, "turnover_share_deviation_pp": -0.11, "turnover_share_pct": 4.12, "up": 60}, {"down": 3, "flat": 1, "group": "other", "institution_value_100m": 67.93, "institution_value_5d_100m": 198.34, "marketcap_share_pct": 8.4, "n_stocks": 40, "name": "金融保險", "return_1d_pct": 2.53, "return_20d_pct": 2.78, "return_5d_pct": 0.95, "turnover_100m": 222.1, "turnover_share_avg20_pct": 1.91, "turnover_share_deviation_pp": 0.25, "turnover_share_pct": 2.16, "up": 36}, {"down": 37, "flat": 11, "group": "other", "institution_value_100m": 14.7, "institution_value_5d_100m": 6.91, "marketcap_share_pct": 1.17, "n_stocks": 99, "name": "電機機械", "return_1d_pct": 1.89, "return_20d_pct": -2.23, "return_5d_pct": -3.8, "turnover_100m": 199.2, "turnover_share_avg20_pct": 1.8, "turnover_share_deviation_pp": 0.13, "turnover_share_pct": 1.94, "up": 51}, {"down": 3, "flat": 1, "group": "other", "institution_value_100m": -14.16, "institution_value_5d_100m": -18.55, "marketcap_share_pct": 0.13, "n_stocks": 5, "name": "玻璃陶瓷", "return_1d_pct": -0.25, "return_20d_pct": 13.34, "return_5d_pct": 0.42, "turnover_100m": 105.8, "turnover_share_avg20_pct": 0.46, "turnover_share_deviation_pp": 0.57, "turnover_share_pct": 1.03, "up": 1}, {"down": 7, "flat": 4, "group": "other", "institution_value_100m": 0.94, "institution_value_5d_100m": -4.63, "marketcap_share_pct": 0.4, "n_stocks": 42, "name": "化學工業", "return_1d_pct": 1.31, "return_20d_pct": 4.62, "return_5d_pct": -3.89, "turnover_100m": 83.4, "turnover_share_avg20_pct": 0.8, "turnover_share_deviation_pp": 0.01, "turnover_share_pct": 0.81, "up": 31}, {"down": 13, "flat": 2, "group": "other", "institution_value_100m": -1.24, "institution_value_5d_100m": 48.0, "marketcap_share_pct": 1.31, "n_stocks": 32, "name": "航運業", "return_1d_pct": -0.19, "return_20d_pct": 0.9, "return_5d_pct": -3.14, "turnover_100m": 72.6, "turnover_share_avg20_pct": 0.86, "turnover_share_deviation_pp": -0.15, "turnover_share_pct": 0.71, "up": 17}, {"down": 53, "flat": 25, "group": "other", "institution_value_100m": 7.28, "institution_value_5d_100m": 20.69, "marketcap_share_pct": 1.02, "n_stocks": 154, "name": "生技醫療", "return_1d_pct": 1.09, "return_20d_pct": -3.75, "return_5d_pct": -1.74, "turnover_100m": 48.9, "turnover_share_avg20_pct": 0.67, "turnover_share_deviation_pp": -0.2, "turnover_share_pct": 0.48, "up": 76}, {"down": 6, "flat": 1, "group": "other", "institution_value_100m": 12.67, "institution_value_5d_100m": 18.76, "marketcap_share_pct": 0.72, "n_stocks": 12, "name": "油電燃氣", "return_1d_pct": 2.46, "return_20d_pct": 22.68, "return_5d_pct": -7.79, "turnover_100m": 43.7, "turnover_share_avg20_pct": 0.41, "turnover_share_deviation_pp": 0.01, "turnover_share_pct": 0.43, "up": 5}, {"down": 31, "flat": 7, "group": "other", "institution_value_100m": 1.41, "institution_value_5d_100m": 12.76, "marketcap_share_pct": 0.59, "n_stocks": 91, "name": "其他", "return_1d_pct": 0.36, "return_20d_pct": -1.15, "return_5d_pct": -0.79, "turnover_100m": 39.9, "turnover_share_avg20_pct": 0.49, "turnover_share_deviation_pp": -0.1, "turnover_share_pct": 0.39, "up": 53}, {"down": 9, "flat": 1, "group": "electronic", "institution_value_100m": 9.24, "institution_value_5d_100m": 4.36, "marketcap_share_pct": 0.64, "n_stocks": 38, "name": "電子通路業", "return_1d_pct": 1.64, "return_20d_pct": 2.84, "return_5d_pct": -2.54, "turnover_100m": 37.7, "turnover_share_avg20_pct": 0.52, "turnover_share_deviation_pp": -0.15, "turnover_share_pct": 0.37, "up": 28}, {"down": 18, "flat": 8, "group": "other", "institution_value_100m": 2.89, "institution_value_5d_100m": 32.39, "marketcap_share_pct": 0.56, "n_stocks": 48, "name": "鋼鐵工業", "return_1d_pct": 0.32, "return_20d_pct": 4.81, "return_5d_pct": 0.62, "turnover_100m": 26.3, "turnover_share_avg20_pct": 0.26, "turnover_share_deviation_pp": -0.0, "turnover_share_pct": 0.26, "up": 22}, {"down": 10, "flat": 3, "group": "electronic", "institution_value_100m": 1.5, "institution_value_5d_100m": 6.65, "marketcap_share_pct": 0.15, "n_stocks": 45, "name": "資訊服務業", "return_1d_pct": 1.31, "return_20d_pct": 2.49, "return_5d_pct": 0.07, "turnover_100m": 17.7, "turnover_share_avg20_pct": 0.18, "turnover_share_deviation_pp": -0.01, "turnover_share_pct": 0.17, "up": 32}, {"down": 18, "flat": 9, "group": "other", "institution_value_100m": 0.03, "institution_value_5d_100m": 7.23, "marketcap_share_pct": 0.44, "n_stocks": 44, "name": "汽車工業", "return_1d_pct": -0.33, "return_20d_pct": -1.67, "return_5d_pct": -2.23, "turnover_100m": 14.1, "turnover_share_avg20_pct": 0.2, "turnover_share_deviation_pp": -0.06, "turnover_share_pct": 0.14, "up": 17}, {"down": 22, "flat": 5, "group": "other", "institution_value_100m": 0.15, "institution_value_5d_100m": 2.5, "marketcap_share_pct": 0.27, "n_stocks": 44, "name": "綠能環保", "return_1d_pct": 0.61, "return_20d_pct": -6.21, "return_5d_pct": -3.86, "turnover_100m": 14.1, "turnover_share_avg20_pct": 0.23, "turnover_share_deviation_pp": -0.09, "turnover_share_pct": 0.14, "up": 17}, {"down": 13, "flat": 3, "group": "other", "institution_value_100m": -0.84, "institution_value_5d_100m": 14.42, "marketcap_share_pct": 0.27, "n_stocks": 27, "name": "運動休閒", "return_1d_pct": -0.86, "return_20d_pct": -0.65, "return_5d_pct": -0.83, "turnover_100m": 11.9, "turnover_share_avg20_pct": 0.08, "turnover_share_deviation_pp": 0.04, "turnover_share_pct": 0.12, "up": 11}, {"down": 16, "flat": 6, "group": "other", "institution_value_100m": 1.99, "institution_value_5d_100m": 38.26, "marketcap_share_pct": 0.49, "n_stocks": 34, "name": "食品工業", "return_1d_pct": 0.03, "return_20d_pct": 1.01, "return_5d_pct": -0.61, "turnover_100m": 11.5, "turnover_share_avg20_pct": 0.12, "turnover_share_deviation_pp": -0.0, "turnover_share_pct": 0.11, "up": 12}, {"down": 18, "flat": 5, "group": "other", "institution_value_100m": 1.67, "institution_value_5d_100m": 4.16, "marketcap_share_pct": 0.17, "n_stocks": 39, "name": "數位雲端", "return_1d_pct": 1.04, "return_20d_pct": -1.23, "return_5d_pct": -0.35, "turnover_100m": 11.5, "turnover_share_avg20_pct": 0.09, "turnover_share_deviation_pp": 0.03, "turnover_share_pct": 0.11, "up": 16}, {"down": 1, "flat": 2, "group": "other", "institution_value_100m": 2.04, "institution_value_5d_100m": 10.27, "marketcap_share_pct": 0.23, "n_stocks": 7, "name": "水泥工業", "return_1d_pct": 0.17, "return_20d_pct": 7.81, "return_5d_pct": 0.12, "turnover_100m": 9.8, "turnover_share_avg20_pct": 0.14, "turnover_share_deviation_pp": -0.05, "turnover_share_pct": 0.1, "up": 4}, {"down": 41, "flat": 10, "group": "other", "institution_value_100m": -0.34, "institution_value_5d_100m": 10.24, "marketcap_share_pct": 0.57, "n_stocks": 85, "name": "建材營造", "return_1d_pct": -0.14, "return_20d_pct": -5.41, "return_5d_pct": -1.28, "turnover_100m": 10.6, "turnover_share_avg20_pct": 0.14, "turnover_share_deviation_pp": -0.04, "turnover_share_pct": 0.1, "up": 34}, {"down": 9, "flat": 4, "group": "other", "institution_value_100m": 1.56, "institution_value_5d_100m": 20.12, "marketcap_share_pct": 0.18, "n_stocks": 25, "name": "文化創意業", "return_1d_pct": -0.09, "return_20d_pct": 4.96, "return_5d_pct": -2.97, "turnover_100m": 9.8, "turnover_share_avg20_pct": 0.18, "turnover_share_deviation_pp": -0.08, "turnover_share_pct": 0.1, "up": 12}, {"down": 28, "flat": 8, "group": "other", "institution_value_100m": 0.34, "institution_value_5d_100m": 14.57, "marketcap_share_pct": 0.32, "n_stocks": 52, "name": "紡織纖維", "return_1d_pct": 0.04, "return_20d_pct": 4.11, "return_5d_pct": -2.09, "turnover_100m": 8.8, "turnover_share_avg20_pct": 0.14, "turnover_share_deviation_pp": -0.06, "turnover_share_pct": 0.09, "up": 16}, {"down": 6, "flat": 2, "group": "other", "institution_value_100m": 0.34, "institution_value_5d_100m": -16.16, "marketcap_share_pct": 0.18, "n_stocks": 17, "name": "電器電纜", "return_1d_pct": 0.73, "return_20d_pct": -0.13, "return_5d_pct": -6.6, "turnover_100m": 6.9, "turnover_share_avg20_pct": 0.15, "turnover_share_deviation_pp": -0.08, "turnover_share_pct": 0.07, "up": 9}, {"down": 16, "flat": 6, "group": "other", "institution_value_100m": 0.84, "institution_value_5d_100m": 7.13, "marketcap_share_pct": 0.19, "n_stocks": 34, "name": "居家生活", "return_1d_pct": 0.85, "return_20d_pct": -0.24, "return_5d_pct": 0.09, "turnover_100m": 5.4, "turnover_share_avg20_pct": 0.05, "turnover_share_deviation_pp": -0.0, "turnover_share_pct": 0.05, "up": 12}, {"down": 12, "flat": 1, "group": "other", "institution_value_100m": 0.85, "institution_value_5d_100m": 35.61, "marketcap_share_pct": 0.24, "n_stocks": 18, "name": "貿易百貨", "return_1d_pct": -0.77, "return_20d_pct": 1.45, "return_5d_pct": 0.85, "turnover_100m": 5.3, "turnover_share_avg20_pct": 0.06, "turnover_share_deviation_pp": -0.01, "turnover_share_pct": 0.05, "up": 5}, {"down": 7, "flat": 2, "group": "other", "institution_value_100m": -0.15, "institution_value_5d_100m": 7.56, "marketcap_share_pct": 0.13, "n_stocks": 11, "name": "橡膠工業", "return_1d_pct": -0.47, "return_20d_pct": 3.39, "return_5d_pct": -0.87, "turnover_100m": 3.3, "turnover_share_avg20_pct": 0.04, "turnover_share_deviation_pp": -0.01, "turnover_share_pct": 0.03, "up": 2}, {"down": 25, "flat": 8, "group": "other", "institution_value_100m": -0.06, "institution_value_5d_100m": 4.73, "marketcap_share_pct": 0.13, "n_stocks": 48, "name": "觀光餐旅", "return_1d_pct": -0.21, "return_20d_pct": 0.31, "return_5d_pct": -0.29, "turnover_100m": 2.1, "turnover_share_avg20_pct": 0.02, "turnover_share_deviation_pp": -0.0, "turnover_share_pct": 0.02, "up": 15}, {"down": 4, "flat": 2, "group": "other", "institution_value_100m": -0.23, "institution_value_5d_100m": 0.2, "marketcap_share_pct": 0.08, "n_stocks": 7, "name": "造紙工業", "return_1d_pct": -0.33, "return_20d_pct": -2.19, "return_5d_pct": -2.78, "turnover_100m": 1.0, "turnover_share_avg20_pct": 0.01, "turnover_share_deviation_pp": -0.0, "turnover_share_pct": 0.01, "up": 1}, {"down": 0, "flat": 2, "group": "other", "institution_value_100m": -0.0, "institution_value_5d_100m": -0.0, "marketcap_share_pct": 0.0, "n_stocks": 4, "name": "農業科技", "return_1d_pct": 0.34, "return_20d_pct": -0.22, "return_5d_pct": -1.2, "turnover_100m": 0.0, "turnover_share_avg20_pct": 0.0, "turnover_share_deviation_pp": -0.0, "turnover_share_pct": 0.0, "up": 2}], "institution_days": 21, "listed_institutions_100m": {"1d": {"dealer": -135.72, "foreign": 22.39, "total": 14.66, "trust": 127.99}, "20d": {"dealer": -2769.8, "foreign": -7009.47, "total": -8483.6, "trust": 1295.67}, "5d": {"dealer": -2146.52, "foreign": -5027.46, "total": -6229.03, "trust": 944.95}}, "notes": [], "ordinary_turnover_100m": 10286.0, "ordinary_turnover_by_market_100m": {"上市": 8142.0, "上櫃": 2144.0}, "public_candidates": {"evaluated_count": 1979, "items": [{"breakout_score": 61.25, "change_pct": 2.87, "close": 93.3, "final_score": 86.78, "industry": "鋼鐵工業", "institution_5d_lots": 2024, "institution_lots": 704, "market": "上市", "missing": ["隔日續量", "族群確認", "族群同步起動", "相對強度改善"], "name": "東和鋼鐵", "provisional": true, "rank": 1, "risks": ["RSI 偏熱（中）"], "setup_score": 80.0, "state": "準備就緒", "supports": ["均線排列向上（強）", "量能起動（強）", "底部整理完整（強）", "接近 60 日前高（強）", "突破前高（中）", "突破有量（中）", "收盤強勢（強）", "法人籌碼累積（強）"], "symbol": "2006", "tier": "B", "turnover_100m": 2.33}, {"breakout_score": 61.25, "change_pct": 4.47, "close": 74.8, "final_score": 83.78, "industry": "金融保險", "institution_5d_lots": 32710, "institution_lots": 13084, "market": "上市", "missing": ["隔日續量", "族群確認", "族群同步起動", "相對強度改善"], "name": "中信金", "provisional": true, "rank": 2, "risks": ["RSI 偏熱（中）"], "setup_score": 77.0, "state": "準備就緒", "supports": ["均線排列向上（強）", "量能起動（強）", "底部整理完整（強）", "接近 60 日前高（強）", "突破前高（中）", "突破有量（中）", "收盤強勢（強）", "法人籌碼累積（強）"], "symbol": "2891", "tier": "B", "turnover_100m": 32.71}, {"breakout_score": 44.0, "change_pct": 0.0, "close": 105.0, "final_score": 82.98, "industry": "電腦及週邊設備", "institution_5d_lots": 22726, "institution_lots": 4944, "market": "上市", "missing": ["隔日續量", "族群確認", "族群同步起動", "相對強度改善"], "name": "和碩", "provisional": true, "rank": 3, "risks": ["離 20 日線過遠（弱）", "RSI 偏熱（中）", "盤中突破但收盤沒守住"], "setup_score": 77.0, "state": "準備就緒", "supports": ["均線排列向上（強）", "量能起動（強）", "底部整理完整（強）", "接近 60 日前高（強）", "突破有量（強）", "法人籌碼累積（強）"], "symbol": "4938", "tier": "B", "turnover_100m": 32.03}, {"breakout_score": 75.0, "change_pct": 2.86, "close": 270.0, "final_score": 82.56, "industry": "生技醫療", "institution_5d_lots": 326, "institution_lots": 125, "market": "上市", "missing": ["隔日續量", "族群確認", "族群同步起動", "相對強度改善"], "name": "視陽", "provisional": true, "rank": 4, "risks": ["離 20 日線過遠（弱）", "5 日漲幅過大（弱）"], "setup_score": 78.0, "state": "初步突破", "supports": ["均線排列向上（強）", "量能起動（強）", "底部整理完整（強）", "接近 60 日前高（強）", "突破前高（強）", "突破有量（強）", "收盤強勢（強）", "法人籌碼累積（中）"], "symbol": "6782", "tier": "B", "turnover_100m": 2.3}, {"breakout_score": 45.25, "change_pct": -0.31, "close": 32.3, "final_score": 82.5, "industry": "電腦及週邊設備", "institution_5d_lots": 23126, "institution_lots": 1049, "market": "上市", "missing": ["隔日續量", "族群確認", "族群同步起動", "相對強度改善"], "name": "宏碁", "provisional": true, "rank": 5, "risks": [], "setup_score": 75.0, "state": "準備就緒", "supports": ["均線排列向上（強）", "量能起動（強）", "底部整理完整（中）", "接近 60 日前高（強）", "突破前高（中）", "突破有量（中）", "法人籌碼累積（強）"], "symbol": "2353", "tier": "B", "turnover_100m": 6.27}, {"breakout_score": 46.75, "change_pct": 0.3, "close": 165.0, "final_score": 81.8, "industry": "電腦及週邊設備", "institution_5d_lots": 16196, "institution_lots": 167, "market": "上市", "missing": ["隔日續量", "族群確認", "族群同步起動", "相對強度改善"], "name": "微星", "provisional": true, "rank": 6, "risks": ["RSI 過熱（80 以上）"], "setup_score": 77.0, "state": "準備就緒", "supports": ["均線排列向上（強）", "量能起動（強）", "底部整理完整（強）", "接近 60 日前高（強）", "突破前高（中）", "突破有量（中）", "法人籌碼累積（中）"], "symbol": "2377", "tier": "B", "turnover_100m": 13.54}, {"breakout_score": 75.0, "change_pct": 9.98, "close": 220.5, "final_score": 80.2, "industry": "半導體業", "institution_5d_lots": 55, "institution_lots": 79, "market": "上市", "missing": ["隔日續量", "族群確認", "族群同步起動", "相對強度改善"], "name": "暉盛-創", "provisional": true, "rank": 7, "risks": ["漲停追價（強）", "離 20 日線過遠（中）"], "setup_score": 78.0, "state": "初步突破", "supports": ["均線排列向上（強）", "量能起動（強）", "底部整理完整（強）", "接近 60 日前高（強）", "突破前高（強）", "突破有量（強）", "收盤強勢（強）", "法人籌碼累積（中）"], "symbol": "7730", "tier": "B", "turnover_100m": 0.79}, {"breakout_score": 61.25, "change_pct": 3.53, "close": 49.8, "final_score": 79.5, "industry": "金融保險", "institution_5d_lots": 9064, "institution_lots": 5293, "market": "上市", "missing": ["隔日續量", "族群確認", "族群同步起動", "相對強度改善"], "name": "華南金", "provisional": true, "rank": 8, "risks": [], "setup_score": 77.0, "state": "準備就緒", "supports": ["均線排列向上（強）", "量能起動（強）", "底部整理完整（強）", "接近 60 日前高（強）", "突破前高（中）", "突破有量（中）", "收盤強勢（強）"], "symbol": "2880", "tier": "B", "turnover_100m": 8.04}, {"breakout_score": 48.75, "change_pct": 3.87, "close": 590.0, "final_score": 79.5, "industry": "半導體業", "institution_5d_lots": 6847, "institution_lots": 2205, "market": "上市", "missing": ["隔日續量", "族群確認", "族群同步起動", "相對強度改善"], "name": "聯詠", "provisional": true, "rank": 9, "risks": ["盤中突破但收盤沒守住"], "setup_score": 77.0, "state": "準備就緒", "supports": ["均線排列向上（強）", "量能起動（強）", "底部整理完整（強）", "接近 60 日前高（強）", "突破有量（中）", "收盤強勢（中）"], "symbol": "3034", "tier": "B", "turnover_100m": 27.96}, {"breakout_score": 53.0, "change_pct": 3.17, "close": 195.0, "final_score": 79.5, "industry": "電腦及週邊設備", "institution_5d_lots": 29921, "institution_lots": 23988, "market": "上市", "missing": ["隔日續量", "族群確認", "族群同步起動", "相對強度改善"], "name": "緯創", "provisional": true, "rank": 10, "risks": [], "setup_score": 72.0, "state": "準備就緒", "supports": ["均線排列向上（強）", "量能起動（強）", "底部整理完整（強）", "接近 60 日前高（強）", "突破前高（中）", "突破有量（強）", "法人籌碼累積（強）"], "symbol": "3231", "tier": "B", "turnover_100m": 157.06}]}, "stock_count": 1951, "summary": ["上市三大法人合計 +14.66 億（外資 +22.39、投信 +127.99、自營商 −135.72）；近 5 日合計 −6,229 億。", "成交最集中：電子零組件 30.6%＋半導體業 30.6%，合計 61.3%。", "比近 20 日平常更熱：電子零組件（+4.8 個百分點）、電腦及週邊設備（+1.7 個百分點）；更冷：半導體業（−8.1 個百分點）、生技醫療（−0.2 個百分點）。", "今日最強：塑膠工業 +6.5%；最弱：通信網路業 −1.0%（只比成交占比 0.5% 以上的產業）。", "近 5 日最強：金融保險 +0.9%；最弱：塑膠工業 −9.2%（只比成交占比 0.5% 以上的產業）。", "近 20 日最強：塑膠工業 +27.2%；最弱：半導體業 −3.3%（只比成交占比 0.5% 以上的產業）。", "法人估算買超最多：塑膠工業 +94.5 億；賣超最多：電子零組件 −178.3 億（上市櫃合計，淨股數×收盤價估算）。", "普通股上漲 1120 檔、下跌 632 檔、平盤或未成交 199 檔。"], "taiex": {"change_pct": 1.28, "change_points": 594.84, "close": 46887.77}, "top10": [{"change_pct": 0.62, "close": 2420.0, "dealer_lots": -1048, "foreign_lots": -6154, "industry": "半導體業", "institution_20d_lots": -101363, "institution_5d_lots": -64603, "institution_lots": -5804, "institution_value_100m": -140.46, "market": "上市", "name": "台積電", "rank": 1, "symbol": "2330", "trust_lots": 1398, "turnover_100m": 655.2}, {"change_pct": 8.28, "close": 320.5, "dealer_lots": 2174, "foreign_lots": 24165, "industry": "塑膠工業", "institution_20d_lots": 32703, "institution_5d_lots": -33914, "institution_lots": 26525, "institution_value_100m": 85.01, "market": "上市", "name": "南亞", "rank": 2, "symbol": "1303", "trust_lots": 186, "turnover_100m": 393.4}, {"change_pct": -0.24, "close": 4140.0, "dealer_lots": -652, "foreign_lots": -1162, "industry": "半導體業", "institution_20d_lots": -29749, "institution_5d_lots": -11729, "institution_lots": -1646, "institution_value_100m": -68.14, "market": "上市", "name": "聯發科", "rank": 3, "symbol": "2454", "trust_lots": 167, "turnover_100m": 391.0}, {"change_pct": -3.23, "close": 1500.0, "dealer_lots": 113, "foreign_lots": -3857, "industry": "電子零組件", "institution_20d_lots": -4769, "institution_5d_lots": -5063, "institution_lots": -4282, "institution_value_100m": -64.23, "market": "上櫃", "name": "台燿", "rank": 4, "symbol": "6274", "trust_lots": -538, "turnover_100m": 321.1}, {"change_pct": 6.88, "close": 1010.0, "dealer_lots": -203, "foreign_lots": 120, "industry": "半導體業", "institution_20d_lots": 28169, "institution_5d_lots": -4231, "institution_lots": 174, "institution_value_100m": 1.76, "market": "上市", "name": "景碩", "rank": 5, "symbol": "3189", "trust_lots": 258, "turnover_100m": 216.6}, {"change_pct": 4.27, "close": 1100.0, "dealer_lots": 51, "foreign_lots": -1687, "industry": "電子零組件", "institution_20d_lots": 15501, "institution_5d_lots": -11866, "institution_lots": -666, "institution_value_100m": -7.33, "market": "上市", "name": "欣興", "rank": 6, "symbol": "3037", "trust_lots": 970, "turnover_100m": 212.0}, {"change_pct": -4.55, "close": 147.0, "dealer_lots": 221, "foreign_lots": -21516, "industry": "電子零組件", "institution_20d_lots": 2700, "institution_5d_lots": 25337, "institution_lots": -21149, "institution_value_100m": -31.09, "market": "上櫃", "name": "富喬", "rank": 7, "symbol": "1815", "trust_lots": 146, "turnover_100m": 210.2}, {"change_pct": 5.67, "close": 578.0, "dealer_lots": 425, "foreign_lots": 1279, "industry": "電子零組件", "institution_20d_lots": 26538, "institution_5d_lots": -4180, "institution_lots": 2423, "institution_value_100m": 14.01, "market": "上市", "name": "臻鼎-KY", "rank": 8, "symbol": "4958", "trust_lots": 719, "turnover_100m": 199.2}, {"change_pct": 1.25, "close": 1625.0, "dealer_lots": -155, "foreign_lots": -2535, "industry": "電子零組件", "institution_20d_lots": -19738, "institution_5d_lots": -18592, "institution_lots": -2336, "institution_value_100m": -37.96, "market": "上市", "name": "台達電", "rank": 9, "symbol": "2308", "trust_lots": 354, "turnover_100m": 187.1}, {"change_pct": 3.63, "close": 542.0, "dealer_lots": 450, "foreign_lots": 4187, "industry": "電子零組件", "institution_20d_lots": -38695, "institution_5d_lots": -38023, "institution_lots": 4970, "institution_value_100m": 26.94, "market": "上市", "name": "國巨*", "rank": 10, "symbol": "2327", "trust_lots": 334, "turnover_100m": 186.5}], "tpex_index": {"change_pct": 1.94, "change_points": 7.54, "close": 395.42}, "window_days": ["2026-09-18", "2026-09-21", "2026-09-22", "2026-09-23", "2026-09-24", "2026-09-29", "2026-09-30", "2026-10-01", "2026-10-02", "2026-10-05", "2026-10-06", "2026-10-07", "2026-10-08", "2026-10-12", "2026-10-13", "2026-10-14", "2026-10-15", "2026-10-16", "2026-10-19", "2026-10-20", "2026-10-21"]}</script>
 <script>
 (function () {
   'use strict';
@@ -624,16 +869,17 @@ td .del{min-height:32px;padding:4px 10px;font-size:12px}
     tip.style.top = Math.max(8, top) + 'px';
   }
   function hideTip() { tip.hidden = true; }
-  function industryTip(r) {
-    return [r.name,
+  function industryTip(r, omitNet) {
+    var info = [r.name,
       ['成交占比', (r.turnover_share_pct == null ? '—' : r.turnover_share_pct.toFixed(1) + '%')],
       ['比平常熱', pp(r.turnover_share_deviation_pp)],
       ['今日漲跌', pct(r.return_1d_pct), dir(r.return_1d_pct)],
       ['近 5 日', pct(r.return_5d_pct), dir(r.return_5d_pct)],
       ['近 20 日', pct(r.return_20d_pct), dir(r.return_20d_pct)],
-      ['成交值', num(r.turnover_100m, 1) + ' 億'],
-      ['法人估算', signed(r.institution_value_100m, 1, ' 億'), dir(r.institution_value_100m)],
+      ['當日成交值', num(r.turnover_100m, 1) + ' 億'],
       ['成分股', r.n_stocks + ' 檔（漲 ' + r.up + '／跌 ' + r.down + '）']];
+    if (!omitNet) info.push(['當日法人估算', signed(r.institution_value_100m, 1, ' 億'), dir(r.institution_value_100m)]);
+    return info;
   }
   function bindTip(node, lines) {
     function show(e) { showTip(lines, e.clientX, e.clientY); }
@@ -646,7 +892,6 @@ td .del{min-height:32px;padding:4px 10px;font-size:12px}
 
   // ---------- header, KPIs, summary ----------
   function renderHeader() {
-    document.getElementById('viewLabel').textContent = D.private ? '自己看 · 僅限本機' : '公開市場頁';
     var sel = document.getElementById('dateSel');
     (D.archive || [D.date]).forEach(function (day) {
       var o = el('option', null, day); o.value = day; if (day === D.date) o.selected = true; sel.appendChild(o);
@@ -699,13 +944,14 @@ td .del{min-height:32px;padding:4px 10px;font-size:12px}
     ['overview', 'industry', 'institution'].forEach(function (view) {
       var lines = (D.headlines || {})[view] || [];
       if (!lines.length) return;
-      var box = el('section', 'panel'), list = el('ul', 'summary');
+      var box = el('section', 'panel daily-brief'), list = el('ul', 'summary');
       box.appendChild(el('h2', null, '今天 3 句話'));
       lines.slice(0, 3).forEach(function (line) { list.appendChild(el('li', null, line)); });
       box.appendChild(list);
       box.appendChild(el('small', 'detail', '以上描述今天的資料，不是買賣訊號'));
       var target = document.getElementById('view-' + view);
-      target.insertBefore(box, target.firstChild);
+      var next = target.querySelector?.('.lead-chart + :not(.lead-chart)');
+      target.insertBefore(box, next || target.firstChild);
     });
   }
 
@@ -1705,7 +1951,7 @@ td .del{min-height:32px;padding:4px 10px;font-size:12px}
     svg.appendChild(hit);
     box.appendChild(svg);
   }
-  // External drivers (private page only): descriptive links between outside indicators and official sector return indices.
+  // External drivers and official sector return indices, descriptive comparisons only.
   var DRV = D.external_drivers, DRV_ERR = D.external_drivers_error;
   var DRV_PRESENT = ('external_drivers' in D) || ('external_drivers_error' in D);
   var DRV_SECTOR = '#e0762b', DRV_THEMES = ['#8a5cd0', '#0f9ab0', '#b08a00', '#c2417c'];
@@ -2058,7 +2304,7 @@ td .del{min-height:32px;padding:4px 10px;font-size:12px}
 
   // Candidate K line: candles + 20-day average + prior 60-day high, volume underneath.
   var klines = [];
-  function drawKline(box, dates, k, label, trades) {  // trades: the user's journal entries, marked on their dates
+  function drawKline(box, dates, k, label, markers) {
     box.textContent = '';
     var W = box.clientWidth, n = k.close.length;
     if (!W || !n) return;
@@ -2101,34 +2347,16 @@ td .del{min-height:32px;padding:4px 10px;font-size:12px}
     var vt = sv('text', { x: left + plotW + 5, y: priceH + gap + 11, 'font-size': 11, fill: cssVar('--muted') });
     vt.textContent = '量';
     svg.appendChild(vt);
-    var marked = {};
-    (trades || []).forEach(function (t) {
-      var i = dates.indexOf(t.date);
-      if (i < 0 || k.close[i] == null) return;
-      (marked[i] = marked[i] || []).push(t);
-    });
-    Object.keys(marked).forEach(function (i) {
-      var sides = marked[i].map(function (t) { return t.side; });
-      if (sides.indexOf('buy') >= 0) {
-        var b = sv('text', { x: X(+i), y: Math.min(priceH - 2, Y(k.low[i]) + 13), 'font-size': 11, 'font-weight': 700, 'text-anchor': 'middle', fill: cssVar('--accent') });
-        b.textContent = '買'; svg.appendChild(b);
-      }
-      if (sides.indexOf('sell') >= 0) {
-        var s = sv('text', { x: X(+i), y: Math.max(11, Y(k.high[i]) - 4), 'font-size': 11, 'font-weight': 700, 'text-anchor': 'middle', fill: cssVar('--warn-text') });
-        s.textContent = '賣'; svg.appendChild(s);
-      }
-    });
     xAxis(svg, dates, X, plotW, total - 4);
     hover(svg, W, left, plotW, n, X, 0, vb, function (j) {
       var change = j > 0 && k.close[j - 1] ? (k.close[j] / k.close[j - 1] - 1) * 100 : null;
-      return [label + '　' + dates[j],
+      var items = [label + '　' + dates[j],
         ['開／高', k.close[j] == null ? '沒有成交' : num(k.open[j], 2) + '／' + num(k.high[j], 2)],
         ['低／收', k.close[j] == null ? '—' : num(k.low[j], 2) + '／' + num(k.close[j], 2)],
         ['較前日', pct(change), dir(change)],
         ['成交量', k.volume_lots[j] == null ? '—' : num(k.volume_lots[j]) + ' 張'],
-        ['20 日均線', k.ma20[j] == null ? '資料不足' : num(k.ma20[j], 2)]].concat((marked[j] || []).map(function (t) {
-          return ['我的紀錄', (t.side === 'buy' ? '買進 ' : '賣出 ') + num(t.shares) + ' 股 @ ' + t.price];
-        }));
+        ['20 日均線', k.ma20[j] == null ? '資料不足' : num(k.ma20[j], 2)]];
+      return items;
     });
     box.appendChild(svg);
   }
@@ -2154,9 +2382,6 @@ td .del{min-height:32px;padding:4px 10px;font-size:12px}
   var RISK_CLASSES = { disposition: 'dispo', attention: 'attn', exright: 'exr' };
   var MARKET_KEYS = { '上市': 'listed', '上櫃': 'otc', listed: 'listed', otc: 'otc' };
   if (RISK) RISK.stocks.forEach(function (r) { RISK_BY[r.market + ':' + r.symbol] = r; });
-  if (D.tracking) Object.keys(D.tracking.stocks).forEach(function (k) {  // tracked ETFs carry the same notice fields
-    if (!RISK_BY[k]) RISK_BY[k] = D.tracking.stocks[k];
-  });
   function riskTag(kind, r) {  // the generator's risk_tag_text() says the same
     if (kind === 'disposition') return r.disposition.start > D.date ? '將處置' : '處置';
     if (kind === 'attention') return '注意';
@@ -2379,11 +2604,192 @@ td .del{min-height:32px;padding:4px 10px;font-size:12px}
   function daytradeCell(tr, v) {
     return cell(tr, ratio(v), v != null && v >= RETAIL.daytrade_flag_pct ? 'flag' : null);
   }
+    function retailGuideStats(data, date) {
+    var days = data?.dates, end = days?.length - 1;
+    if (!days?.length || days[end] !== date || days.some(function (d, i) { return i && d <= days[i - 1]; })) return null;
+    var amounts = data.margin_amount_100m || [];
+    function dayShare(market) {
+      var series = data.daytrade_pct?.[market] || [], prior = series.slice(Math.max(0, end - 20), end);
+      var mean = prior.length === 20 && prior.every(Number.isFinite)
+        ? prior.reduce(function (sum, v) { return sum + v; }, 0) / 20 : null;
+      return {now:series[end], mean:mean};
+    }
+    var recent = days.slice(-5);
+    var states = recent.map(function (_, i) { return data.daytrade_final?.[days.length - recent.length + i]; });
+    var ranks = data.rankings;
+    return {
+      amount:amounts[end], today:data.margin_change_100m?.[end],
+      five:end >= 5 && Number.isFinite(amounts[end]) && Number.isFinite(amounts[end - 5])
+        ? Number((amounts[end] - amounts[end - 5]).toFixed(1)) : null,
+      listed:dayShare('listed'), otc:dayShare('otc'),
+      preliminary:recent.filter(function (_, i) { return states[i] === false; }),
+      missing:recent.filter(function (_, i) { return states[i] == null; }),
+      aligned:end >= 5 && ranks?.dates?.length === 5 && ranks.base_date === days[end - 5]
+        && recent.every(function (d, i) { return d === ranks.dates[i]; })
+    };
+  }
+
+  // Preserve the three supplied universes, even if their order is changed to
+  // compare a second measure. A missing percentage must never outrank a zero.
+  function retailGuideRows(rows, field) {
+    var peak = 0, pricePeak = 0;
+    var ranked = rows.map(function (stock) {
+      var value = stock[field], price = stock.return_5d_pct;
+      if (Number.isFinite(value)) peak = Math.max(peak, Math.abs(value));
+      if (Number.isFinite(price)) pricePeak = Math.max(pricePeak, Math.abs(price));
+      return {stock:stock, value:Number.isFinite(value) ? value : null, price:Number.isFinite(price) ? price : null};
+    }).sort(function (a, b) {
+      return (b.value == null ? -1 : Math.abs(b.value)) - (a.value == null ? -1 : Math.abs(a.value));
+    });
+    return {rows:ranked, peak:peak, pricePeak:pricePeak};
+  }
+
+  function renderRetailGuide(overview, box, data, date, list) {
+    if (!overview || !box) return;
+    overview.textContent = '';
+    box.textContent = '';
+    var stats = retailGuideStats(data, date);
+    if (!stats) {
+      overview.appendChild(el('p', 'gap', '缺少同日期的融資與當沖資料。'));
+      return;
+    }
+    function amount(v, digits, unit, sign) {
+      if (!Number.isFinite(v)) return '—';
+      return (v < 0 ? '−' : sign && v > 0 ? '+' : '') + num(Math.abs(v), digits) + unit;
+    }
+    var cards = el('div', 'rg-cards'), margin = el('div', 'rg-card rg-margin');
+    margin.append(el('span', null, '上市＋上櫃融資餘額'),
+      el('strong', null, amount(stats.amount, 1, ' 億元')),
+      el('span', null, '今日 ' + amount(stats.today, 1, ' 億', true) + '　近 5 日 ' + amount(stats.five, 1, ' 億', true)));
+    cards.appendChild(margin);
+    ['listed', 'otc'].forEach(function (market) {
+      var share = stats[market], card = el('div', 'rg-card'), track = el('div', 'rg-share');
+      card.append(el('span', null, (market === 'listed' ? '上市' : '上櫃') + '當沖占成交值'),
+        el('strong', null, amount(share.now, 2, '%')));
+      if (Number.isFinite(share.now)) {
+        var fill = el('i');
+        fill.style.width = Math.max(0, Math.min(100, share.now)) + '%';
+        track.appendChild(fill);
+      }
+      if (share.mean != null) {
+        var tick = el('b');
+        tick.style.left = Math.max(0, Math.min(100, share.mean)) + '%';
+        track.appendChild(tick);
+      }
+      track.setAttribute('aria-hidden', 'true');
+      var comparison = '前 20 日資料不足';
+      if (share.mean != null) {
+        comparison = '前 20 日平均 ' + amount(share.mean, 2, '%');
+        if (Number.isFinite(share.now)) {
+          var delta = Number((share.now - share.mean).toFixed(2));
+          comparison += delta === 0 ? '，今日持平' : '，今日' + (delta > 0 ? '高 ' : '低 ') + amount(Math.abs(delta), 2, ' 個百分點');
+        }
+      }
+      card.append(track, el('span', null, comparison));
+      cards.appendChild(card);
+    });
+    var note = el('p', 'rg-context', date + ' 收盤。融資餘額反映尚未償還的買股借款，當沖占比看每百元成交中有多少元來自當沖買進。藍條是今天，直線標出之前 20 個交易日的每日占比平均。');
+    if (stats.preliminary.length) note.appendChild(el('span', 'rg-warning',
+      '當沖初值　' + stats.preliminary.map(md).join('、') + '，近 5 日的當沖比也可能修正。'));
+    if (stats.missing.length) note.appendChild(el('span', 'rg-warning', '缺少當沖資料或確認狀態　' + stats.missing.map(md).join('、')));
+    overview.append(cards, note);
+    if (!stats.aligned || !Array.isArray(data.rankings.lists?.[list])) {
+      var gap = el('p', 'gap', '個股比較需要同日期的 5 個交易日和期初餘額，目前資料不足。');
+      (data.rankings ? box : overview).appendChild(gap);
+      return;
+    }
+    var rows = data.rankings.lists[list], dayList = list === 'daytrade';
+    if (!rows.length) {
+      var partial = dayList && stats.missing.length;
+      box.appendChild(el('p', 'gap', partial ? '近 5 日當沖資料不完整。' : '這段期間沒有符合條件的股票。'));
+      return;
+    }
+    var available = rows.filter(function (r) { return Number.isFinite(r.return_5d_pct); });
+    var gained = available.filter(function (r) { return r.return_5d_pct > 0; }).length;
+    var fell = available.filter(function (r) { return r.return_5d_pct < 0; }).length;
+    var description = dayList ? '近 5 日成交值前 300 名中，當沖占比最高的 ' + rows.length + ' 檔'
+      : '以張數變動乘收盤價估算，融資' + (list === 'margin_up' ? '增加' : '減少') + '最多的 ' + rows.length + ' 檔';
+    var count = available.length ? gained + ' 檔上漲、' + fell + ' 檔下跌、' + (available.length - gained - fell) + ' 檔持平'
+      + (available.length !== rows.length ? '，另有 ' + (rows.length - available.length) + ' 檔缺少漲跌資料' : '') : '缺少漲跌資料';
+    box.appendChild(el('p', 'rg-brief', description + '中，近 5 日' + (available.length ? '有 ' : '') + count + '。'
+      + (dayList ? '當沖占比高代表日內交易活躍，無法推斷隔天有多少買盤。'
+        : '把借款買進的部位變化和股價放在一起看，兩者可能往不同方向走。')));
+    var fields = {margin_change_lots:'融資增減', short_ratio_pct:'券資比', daytrade_pct_5d:'當沖比'};
+    var captions = {
+      margin_change_lots:'5 日融資增減（張）',
+      short_ratio_pct:'今日券資比',
+      daytrade_pct_5d:'5 日當沖比'
+    };
+    var hints = {
+      margin_change_lots:'與 ' + data.rankings.base_date + ' 比較，依融資增減張數的絕對值排序。張數多的股票，變動金額未必比較大。',
+      short_ratio_pct:'融券餘額除以融資餘額。融券是借股票來賣。比率高也可能是融資餘額小，無法直接判斷放空是否增加。',
+      daytrade_pct_5d:'近 5 日當沖買進總額除以同期間成交總額。若當沖比為 60%，代表每百元成交中有 60 元來自當沖買進。'
+    };
+    var header = el('div', 'head'), controls = el('div', 'tabs'), hint = el('p', 'detail'), chart = el('div', 'rg-chart');
+    var buttons = {}, expanded = false, selected = dayList ? 'daytrade_pct_5d' : 'margin_change_lots';
+    controls.setAttribute('role', 'group');
+    controls.setAttribute('aria-label', '在選取名單內重排個股');
+    hint.setAttribute('aria-live', 'polite');
+    Object.keys(fields).forEach(function (field) {
+      var btn = el('button', null, fields[field]);
+      btn.type = 'button';
+      btn.addEventListener('click', function () { selected = field; draw(); });
+      controls.appendChild(btn);
+      buttons[field] = btn;
+    });
+    header.append(el('strong', null, '同一份名單，換個角度比較'), controls);
+    var more = el('button', 'rg-more');
+    more.type = 'button';
+    more.hidden = rows.length <= 8;
+    more.addEventListener('click', function () { expanded = !expanded; draw(); });
+    box.append(header, hint, chart, more);
+
+    function bar(value, peak, text, diverging) {
+      var cell = el('span', 'rg-value'), track = el('span', 'rg-track' + (diverging ? ' rg-center' : ''));
+      track.setAttribute('aria-hidden', 'true');
+      if (value != null && peak) {
+        var fill = el('i', diverging ? dir(value) : null);
+        fill.style.width = (diverging ? 50 : 100) * Math.abs(value) / peak + '%';
+        track.appendChild(fill);
+      }
+      cell.append(track, el('b', diverging ? dir(value) : null, text));
+      return cell;
+    }
+    function draw() {
+      var view = retailGuideRows(rows, selected), lots = selected === 'margin_change_lots';
+      Object.keys(buttons).forEach(function (key) { buttons[key].setAttribute('aria-pressed', String(key === selected)); });
+      more.setAttribute('aria-expanded', String(expanded));
+      more.textContent = expanded ? '只看前 8 檔' : '顯示全部 ' + rows.length + ' 檔';
+      hint.textContent = hints[selected] + ' 各欄分別按本名單最大幅度縮放，點選個股可看明細。股價未還原除權息。'
+        + ((dayList || selected === 'daytrade_pct_5d') && stats.preliminary.length ? ' 近 5 日含當沖初值。' : '');
+      chart.textContent = '';
+      var axis = el('div', 'rg-layout rg-axis');
+      axis.append(el('span', null, '個股'), el('span', null, captions[selected]), el('span', null, '5 日漲跌'));
+      chart.appendChild(axis);
+      view.rows.slice(0, expanded ? rows.length : 8).forEach(function (entry) {
+        var stock = entry.stock, details = el('details'), row = el('summary', 'rg-layout');
+        var name = el('span', 'rg-name', stock.name);
+        name.appendChild(el('small', null, stock.symbol + ' · ' + (stock.market === 'listed' ? '上市' : '上櫃')));
+        row.append(name, bar(entry.value, view.peak, amount(entry.value, lots ? 0 : 1, lots ? ' 張' : '%', lots), lots),
+          bar(entry.price, view.pricePeak, amount(entry.price, 2, '%', true), true));
+        var detail = el('div', 'rg-detail');
+        detail.append(el('strong', null, stock.industry), el('span', null, '融資餘額 ' + amount(stock.margin_lots, 0, ' 張')),
+          el('span', null, '5 日融資增減 ' + amount(stock.margin_change_lots, 0, ' 張', true)),
+          el('span', null, '融資額度使用率 ' + amount(stock.margin_usage_pct, 2, '%')),
+          el('span', null, '券資比 ' + amount(stock.short_ratio_pct, 1, '%')),
+          el('span', null, '5 日當沖比 ' + amount(stock.daytrade_pct_5d, 1, '%') + (stats.preliminary.length ? '（含初值）' : '')));
+        details.append(row, detail);
+        chart.appendChild(details);
+      });
+    }
+    draw();
+  }
+
   function renderRetail() {
     if (!RETAIL) return;
     document.getElementById('retailPanel').hidden = false;
     var pending = RETAIL.dates.filter(function (d, i) { return RETAIL.daytrade_final[i] === false; });
-    document.getElementById('retailNote').textContent = '融資＝向券商借錢買股，融資快速增加常代表散戶追價；融券＝借股票來賣（放空）。'
+    document.getElementById('retailNote').textContent = '融資是向券商借錢買股。融券是借股票來賣。餘額變化無法直接辨認交易者或動機。'
       + '融資餘額是上市＋上櫃的官方融資金額合計，單位：億元，長條是每日增減（紅＝增加、綠＝減少）。'
       + '當沖占成交值＝當日沖銷交易買進成交金額占市場成交金額的比重，取交易所公布值。'
       + (pending.length ? '交易所會在之後兩個交易日內修正當沖數字，' + pending.map(md).join('、') + ' 仍是初值。' : '')
@@ -2404,6 +2810,7 @@ td .del{min-height:32px;padding:4px 10px;font-size:12px}
   }
   function renderRetailList() {
     var R = RETAIL && RETAIL.rankings;
+    renderRetailGuide(document.getElementById('retailOverview'), document.getElementById('retailGuide'), RETAIL, D.date, retailList);
     if (!R) return;
     document.getElementById('retailListBlock').hidden = false;
     document.getElementById('retailListTitle').textContent = '個股（' + md(R.dates[0]) + '～' + md(R.dates[R.dates.length - 1]) + '）';
@@ -2459,7 +2866,7 @@ td .del{min-height:32px;padding:4px 10px;font-size:12px}
     table.appendChild(body);
   }
 
-  // ---------- private: research candidates ----------
+  // ---------- research candidates ----------
   function chipList(card, title, values, cls, empty) {
     card.appendChild(el('h4', null, title));
     var box = el('div', 'chips');
@@ -2468,21 +2875,15 @@ td .del{min-height:32px;padding:4px 10px;font-size:12px}
     card.appendChild(box);
   }
   function renderCandidates() {
-    var C = D.private ? D.candidates : D.public_candidates;
+    var C = D.public_candidates, source = '名單依 ' + D.date + ' 盤後資料產生。';
     if (!C) return;
     document.getElementById('candidatePanel').hidden = false;
-    if (D.private) {
-      document.getElementById('privateBanner').hidden = false;
-      document.title = '台股資金流向（自己看）｜' + D.date;
-      document.querySelector('h1').textContent = '台股全市場資金流向（自己看）';
-    }
     var note = document.getElementById('candidateNote');
     var box = document.getElementById('candidates');
     if (C.unavailable) { note.textContent = C.unavailable; return; }
     note.textContent = '系統從全市場 ' + (C.evaluated_count == null ? '—' : C.evaluated_count) + ' 檔篩出的最終複核名單，排名、分數照系統原樣。'
       + '分數是研究優先順序，不是報酬預測；「暫定」表示有資料還沒補齊。'
-      + (D.private ? (C.note ? '條件取自 ' + C.note.observation_date + ' 的每日筆記（chat 寫的條件式看法，不是系統結果）。' : '這一天沒有每日筆記，所以只有系統結果、沒有條件表。')
-        : '名單依 ' + D.date + ' 盤後資料產生。')
+      + source
       + (C.items.some(function (c) { return c.presence && c.presence.length; })
         ? '卡片最下方的方格是近 10 個交易日是否在當天名單：實心＝上榜、空心＝未上榜、虛線＝當天沒有存檔的盤後研究。' : '');
     if (!C.items.length) { box.appendChild(el('p', 'gap', '今天系統沒有選出候選。')); return; }
@@ -2536,15 +2937,7 @@ td .del{min-height:32px;padding:4px 10px;font-size:12px}
       chipList(card, '支持', c.supports, null, '沒有達到門檻的支持項目');
       chipList(card, '風險／反證', c.risks, 'risk', '系統沒有列出風險');
       chipList(card, '缺少的資料', c.missing, 'miss', '沒有缺漏');
-      
-      if (c.conditions) {
-        card.appendChild(el('h4', null, '每日筆記的條件'));
-        var ul = el('ul', 'cond');
-        Object.keys(c.conditions).forEach(function (k) {
-          var li = el('li'); li.appendChild(el('b', null, k + '：')); li.appendChild(document.createTextNode(c.conditions[k])); ul.appendChild(li);
-        });
-        card.appendChild(ul);
-      }
+
       if (c.presence && c.presence.length && HIST) {
         var days = HIST.dates.slice(-c.presence.length), strip = el('div', 'presence');
         strip.appendChild(el('span', null, '近 ' + c.presence.length + ' 個交易日名單'));
@@ -2563,80 +2956,6 @@ td .del{min-height:32px;padding:4px 10px;font-size:12px}
     renderKlines();
   }
 
-  // ---------- private: stock tracking with the user's own trade journal ----------
-  // Entries are read from and saved to the local research console; the generated page holds only market data.
-  var TRACK = D.tracking, journal = [], journalToken = null, journalReady = false, tradeFilter = '', trackKlines = [];
-  var SIDE_NAMES = { buy: '買進', sell: '賣出' }, MODE_NAMES = { swing: '波段', intraday: '當沖', long_term: '長期' };
-  function tradeKey(e) { return e.market + ':' + e.symbol; }
-  function byDate(a, b) {
-    return a.date < b.date ? -1 : a.date > b.date ? 1 : a.created_at < b.created_at ? -1 : a.created_at > b.created_at ? 1 : 0;
-  }
-  // Moving-average cost over this journal only. A sale larger than the recorded shares (the stock was held
-  // before the journal began) leaves the realized total unknown instead of guessing the older cost.
-  function bookkeeping(entries) {
-    var held = 0, cost = 0, realized = 0, bought = 0, sold = 0, short = false, unfilledFee = false;
-    entries.forEach(function (e) {
-      var fee = e.fee == null ? 0 : e.fee;
-      if (e.fee == null) unfilledFee = true;
-      if (e.side === 'buy') { held += e.shares; cost += e.shares * e.price + fee; bought += e.shares; return; }
-      sold += e.shares;
-      if (e.shares > held) { short = true; held = 0; cost = 0; return; }
-      var avg = cost / held;
-      realized += e.shares * (e.price - avg) - fee; cost -= avg * e.shares; held -= e.shares;
-    });
-    return { held: held, avg: held ? cost / held : null, realized: short ? null : realized, bought: bought, sold: sold,
-      short: short, unfilledFee: unfilledFee };
-  }
-  function setTradeStatus(text) { document.getElementById('tradeStatus').textContent = text; }
-  function trackingCard(key, trades) {
-    var s = TRACK && TRACK.stocks[key], market = key.split(':')[0], symbol = key.split(':')[1];
-    var card = el('article', 'card'), top = el('div', 'card-top');
-    var name = el('div', 'card-name', s ? s.name : trades[0].name);
-    riskTags(name, market, symbol);
-    name.appendChild(el('small', null, symbol + '｜' + MARKET_NAMES[market] + (s && s.industry ? '｜' + s.industry : '') + (s && s.held ? '｜持股快照' : '')));
-    top.appendChild(name);
-    if (s && s.close != null) {
-      var price = el('div', 'card-price');
-      price.appendChild(el('div', null, num(s.close, s.close < 100 ? 2 : 1)));
-      price.appendChild(el('div', dir(s.change_pct), pct(s.change_pct)));
-      top.appendChild(price);
-    }
-    card.appendChild(top);
-    if (s) {
-      var side = function (ma) { return ma == null ? '資料不足' : num(ma, 2) + (s.close >= ma ? '（收盤在上）' : '（收盤在下）'); };
-      card.appendChild(el('div', 'card-meta', '20 日線 ' + side(s.ma20) + '｜60 日線 ' + side(s.ma60) + '｜近 20 日 ' + pct(s.return_20d_pct)));
-      card.appendChild(el('div', 'card-meta', '三大法人 今日 ' + lotsText(s.institution_lots) + '；近 5 日 ' + lotsText(s.institution_5d_lots)
-        + (s.retail ? '｜融資 5 日 ' + pct(s.retail.margin_change_pct) + '・當沖比 5 日 ' + ratio(s.retail.daytrade_pct_5d) : '')));
-    } else {
-      card.appendChild(el('div', 'card-meta', '還沒有行情：新加入的代號要等下次更新網站後才會出現。'));
-    }
-    
-    
-    if (trades.length) {
-      var b = bookkeeping(trades), line = function (label, value) {
-        var p = el('div', 'pnl'); p.appendChild(document.createTextNode(label)); p.appendChild(el('span', dir(value), signed(value, 0, ' 元'))); return p;
-      };
-      card.appendChild(el('div', 'pnl', '我的紀錄 ' + trades.length + ' 筆：買 ' + num(b.bought) + ' 股、賣 ' + num(b.sold) + ' 股；'
-        + (b.held ? '依紀錄持有 ' + num(b.held) + ' 股，平均成本 ' + num(b.avg, 2) + ' 元' : '依紀錄目前沒有持股')));
-      if (b.realized == null) card.appendChild(el('div', 'pnl', '已實現損益：資料不足（賣出多於本頁的買進紀錄；記錄前就持有的股票，可以先記一筆期初買進）'));
-      else if (b.sold) card.appendChild(line('已實現損益 ', b.realized));
-      if (b.held && s && s.close != null) card.appendChild(line('以 ' + md(D.date) + ' 收盤估的未實現損益 ', (s.close - b.avg) * b.held));
-      if (b.unfilledFee) card.appendChild(el('div', 'card-meta', '有紀錄沒填費用，損益沒有扣那部分。'));
-    }
-    if (s && s.kline && HIST) {
-      var kbox = el('div', 'chart kline');
-      card.appendChild(kbox);
-      trackKlines.push([kbox, HIST.dates.slice(-s.kline.close.length), s.kline, s.name + '（' + symbol + '）', trades]);
-      card.appendChild(el('div', 'card-meta', '近 ' + s.kline.close.length + ' 日 K 線，未還原除權息｜藍線＝20 日均線｜買／賣＝我的紀錄'));
-    }
-    if (trades.length) {
-      var show = el('button', null, '只看這檔紀錄');
-      show.type = 'button';
-      show.addEventListener('click', function () { tradeFilter = key; renderTradeTable(); document.getElementById('tradeTitle').scrollIntoView(); });
-      card.appendChild(show);
-    }
-    return card;
-  }
   function renderInstitutionSplit() {
     var x = D.institutionsplit, box = document.getElementById('institutionSplitTables');
     if (!x) { document.getElementById('institutionSplitSummary').textContent = '資料不足'; return; }
@@ -2693,89 +3012,316 @@ td .del{min-height:32px;padding:4px 10px;font-size:12px}
       '法人買賣超拆分：近 ' + x.window + ' 個交易日，個股與 ETF 堆疊長條，描述統計，不是訊號');
   }
   renderInstitutionSplit();
+    // Net balances are independent. No matching of buyers to sellers is possible.
+  function flowSides(data, days) {
+    var view = {buy:[], sell:[], net:null, missing:0};
+    if (days === 20 && data.sector_rotation?.as_of !== data.date) return view;
+    var rows = days === 20 ? data.sector_rotation?.official : data.industries;
+    var field = {1:'institution_value_100m', 5:'institution_value_5d_100m', 20:'inst_20d_100m'}[days];
+    (rows || []).forEach(function (r) {
+      var value = r[field];
+      if (!Number.isFinite(value)) { view.missing++; return; }
+      view.net = (view.net || 0) + value;
+      if (value !== 0) view[value > 0 ? 'buy' : 'sell'].push({name:r.name, value:value});
+    });
+    view.buy.sort(function (a, b) { return b.value - a.value; });
+    view.sell.sort(function (a, b) { return a.value - b.value; });
+    if (view.net != null) view.net = Math.round(view.net * 100) / 100;
+    return view;
+  }
 
-  function renderTracking() {
-    if (!D.private) return;
-    
-    document.getElementById('trackingPanel').hidden = false;
-    document.getElementById('trackingNote').textContent = '自己記錄每天的買賣：存在本機 data/user_input/trade_journal/，不會進 Git 或公開網站。'
-      + '卡片列出有交易紀錄的股票，以及最新確認持股快照裡的股票；行情是 ' + D.date + ' 收盤（未還原），新加入的代號要下次更新網站後才有行情。'
-      + '損益只用本頁紀錄、移動平均成本計算，費用沒填就不扣；記錄前就持有的股票，可以先記一筆期初買進（股數、均價）。這是記帳與官方資料整理，不是買賣建議。';
-    var groups = {};
-    journal.slice().sort(byDate).forEach(function (e) { (groups[tradeKey(e)] = groups[tradeKey(e)] || []).push(e); });
-    var traded = Object.keys(groups).sort(function (a, b) {
-      var x = groups[a][groups[a].length - 1].date, y = groups[b][groups[b].length - 1].date;
-      return x < y ? 1 : x > y ? -1 : a < b ? -1 : 1;
-    });
-    var others = TRACK ? Object.keys(TRACK.stocks).filter(function (k) { return !groups[k]; }).sort() : [];
-    var box = document.getElementById('trackingCards');
-    box.textContent = '';
-    trackKlines = [];
-    traded.concat(others).forEach(function (key) { box.appendChild(trackingCard(key, groups[key] || [])); });
-    if (!box.children.length) box.appendChild(el('p', 'gap', '還沒有追蹤的股票。記下第一筆後，這裡會出現那檔股票的卡片。'));
-    renderTradeTable();
-    renderTrackKlines();
+  function flowAmount(value) {
+    if (value == null) return '—';
+    var magnitude = Math.abs(value);
+    var digits = magnitude && magnitude < .01 ? Math.min(6, Math.ceil(-Math.log10(magnitude))) : 2;
+    return (value === 0 ? '' : value > 0 ? '+' : '−') + num(magnitude, digits);
   }
-  function renderTrackKlines() {
-    trackKlines.forEach(function (item) { drawKline(item[0], item[1], item[2], item[3], item[4]); });
-  }
-  function renderTradeTable() {
-    var table = document.getElementById('tradeTable');
-    table.textContent = '';
-    var rows = journal.filter(function (e) { return !tradeFilter || tradeKey(e) === tradeFilter; }).sort(byDate).reverse();
-    document.getElementById('tradeTitle').textContent = '交易紀錄' + (tradeFilter && rows[0] ? '：' + rows[0].name : '') + '（' + rows.length + ' 筆）';
-    document.getElementById('tradeFilterClear').hidden = !tradeFilter;
-    if (!rows.length) { if (journalReady) table.appendChild(el('caption', 'gap', '還沒有紀錄。')); return; }
-    header(table, ['股票', '日期', '買賣', '股數', '成交價', '金額', '費用', '類型', '備註', '']);
-    var body = el('tbody');
-    rows.forEach(function (e) {
-      var tr = el('tr'), first = cell(tr, '', null);
-      first.appendChild(el('span', 'name', e.name));
-      first.appendChild(el('small', null, e.symbol + '｜' + MARKET_NAMES[e.market]));
-      cell(tr, e.date);
-      cell(tr, SIDE_NAMES[e.side], e.side === 'buy' ? 'up' : 'down');
-      cell(tr, num(e.shares));
-      cell(tr, String(e.price));
-      cell(tr, num(e.shares * e.price));
-      cell(tr, e.fee == null ? '未填' : num(e.fee));
-      cell(tr, MODE_NAMES[e.mode] || '—');
-      cell(tr, e.note || '—', 'wide');
-      var del = el('button', 'del', '刪除');
-      del.type = 'button';
-      del.dataset.id = e.id;
-      del.setAttribute('aria-label', '刪除 ' + e.date + ' ' + e.name + ' ' + SIDE_NAMES[e.side] + ' 紀錄');
-      cell(tr, '').appendChild(del);
-      body.appendChild(tr);
-    });
-    table.appendChild(body);
-  }
-  function journalApi(path, body) {
-    var options = body ? { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Console-Token': journalToken || '' },
-      body: JSON.stringify(body) } : {};
-    return fetch(path, options).then(function (response) {
-      return response.json().then(function (data) {
-        if (!response.ok) throw new Error(data.error || '研究控制台拒絕了這個要求');
-        return data;
+
+  function renderCapitalFlow() {
+    var map = document.getElementById('flowMap'), coverage = document.getElementById('flowCoverage');
+    var buttons = document.getElementById('flowPeriods'), motion = document.getElementById('flowMotion');
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    function pause(stop) {
+      map.classList.toggle('paused', stop);
+      motion.textContent = stop ? '播放動畫' : '暫停動畫';
+    }
+    pause(reduce.matches);
+    reduce.addEventListener('change', function (e) { pause(e.matches); });
+    motion.addEventListener('click', function () { pause(!map.classList.contains('paused')); });
+    function draw(days) {
+      var data = flowSides(D, days), limit = 5;
+      var peak = Math.max(data.buy[0]?.value || 0, -(data.sell[0]?.value || 0));
+      map.replaceChildren();
+      buttons.querySelectorAll('button').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(+b.value === days));
       });
+      motion.disabled = !peak;
+      var period = days === 1 ? '當日' : '近 ' + days + ' 日';
+      coverage.textContent = D.date + ' · ' + period + (data.net == null ? '' :
+        ' · 買超 ' + data.buy.length + ' 業、賣超 ' + data.sell.length + ' 業，各列前 ' + limit + ' 名')
+        + (data.missing ? ' · ' + data.missing + ' 業缺值' : '');
+      if (data.net == null) {
+        map.appendChild(el('p', 'flow-empty', period + '法人資料不足，無法估算。'));
+        return;
+      }
+      var hub = el('div', 'flow-hub');
+      hub.append(el('span', null, '三大法人'), el('strong', dir(data.net), flowAmount(data.net)),
+        el('small', null, (data.missing ? '已知產業' : '全產業') + '淨額 · 億元'));
+      map.appendChild(hub);
+      function arm(rows, buy) {
+        var side = el('div', 'flow-arm ' + (buy ? 'buy' : 'sell'));
+        var list = el('div', 'flow-list'), title = el('div', 'flow-title');
+        title.append(el('b', null, buy ? '買超' : '賣超'), el('span', null, '億元'));
+        list.appendChild(title);
+        var svg = sv('svg', {viewBox:'0 0 300 250', preserveAspectRatio:'none', 'aria-hidden':true});
+        if (!rows.length) list.appendChild(el('p', 'detail', buy ? '無買超產業' : '無賣超產業'));
+        rows.slice(0, limit).forEach(function (r, i) {
+          var amount = flowAmount(r.value), label = el('div', 'flow-label');
+          label.append(el('span', null, r.name), el('b', null, amount));
+          list.appendChild(label);
+          var y = i * 50 + 25, join = 125 + (i - (Math.min(limit, rows.length)-1)/2) * 14;
+          var d = buy ? 'M0 ' + join + ' C145 ' + join + ' 155 ' + y + ' 300 ' + y
+                      : 'M0 ' + y + ' C145 ' + y + ' 155 ' + join + ' 300 ' + join;
+          var line = sv('g', {fill:'none'});
+          var width = 2 + 21 * Math.sqrt(Math.abs(r.value) / peak);
+          line.append(sv('path', {d:d, class:'flow-ribbon', 'stroke-width':width}),
+            sv('path', {d:d, class:'flow-thread'}),
+            sv('path', {d:d, class:'flow-pulse', style:'animation-delay:-' + (i * .39) + 's'}));
+          svg.appendChild(line);
+          var industry = D.industries.find(function (x) { return x.name === r.name; });
+          var info = industry ? industryTip(industry, true) : [r.name];
+          info.splice(1, 0, [period + '買賣超', amount + ' 億元', dir(r.value)]);
+          label.tabIndex = 0;
+          bindTip(label, info);
+          ['pointerenter','focus','pointerleave','blur'].forEach(function (event) {
+            label.addEventListener(event, function () {
+              line.classList.toggle('highlight', event === 'pointerenter' || event === 'focus');
+            });
+          });
+        });
+        side.append(list, svg);
+        map.appendChild(side);
+      }
+      arm(data.sell, false);
+      arm(data.buy, true);
+    }
+    buttons.addEventListener('click', function (e) {
+      var button = e.target.closest('button');
+      if (button) { hideTip(); draw(+button.value); }
     });
+    draw(1);
   }
-  function loadJournal(message) {
-    var form = document.getElementById('tradeForm');
-    return journalApi('/api/journal').then(function (data) {
-      journalToken = data.token;
-      journal = data.entries || [];
-      journalReady = true;
-      form.hidden = false;
-      if (!form.elements.date.value) form.elements.date.value = data.today;
-      setTradeStatus(message || '');
-      renderTracking();
-    }).catch(function (err) {
-      journal = []; journalReady = false; form.hidden = true;
-      setTradeStatus(err instanceof Error && !(err instanceof TypeError) && !(err instanceof SyntaxError) ? err.message
-        : '交易紀錄要透過研究控制台開啟這個頁面才能讀寫：雙擊 開啟自己看網頁.cmd。');
-      renderTracking();
+
+  function institutionSeries(days, actor, category) {
+    var partial = 0;
+    var values = days.map(function (day) {
+      var row = day.rows[actor];
+      if (!Number.isFinite(row?.[category])) return null;
+      if (row.missing_prices?.[category]?.rows) partial++;
+      return row[category];
     });
+    var total = values.length && !values.includes(null) ? values.reduce(function (a,b) {return a + b;},0) : null;
+    return {values:values, partial:partial, total:total};
   }
+
+  function renderInstitutionTrend() {
+    var data = D.institutionsplit;
+    if (!data || data.data_date !== D.date) return;
+    var panel = document.getElementById('institutionTrend');
+    var market = document.getElementById('trendMarket'), category = document.getElementById('trendCategory');
+    var plot = document.getElementById('trendRows'), range = document.getElementById('trendRange');
+    panel.hidden = false;
+    function draw() {
+      var days = data.markets[market.value].series, n = days.length;
+      plot.replaceChildren();
+      if (!n) { range.textContent = '資料不足'; return; }
+      var actors = {foreign:'外資', foreign_dealer:'外資自營商', trust:'投信',
+        dealer_self:'自營商自行買賣', dealer_hedge:'自營商避險', total:'三大法人合計'};
+      range.textContent = days[0].date + ' 至 ' + days[n-1].date + ' · ' + n + ' 個交易日 · 外資不含外資自營商';
+      var axis = el('div','trend-row trend-axis'), labels = el('div','trend-track');
+      axis.append(el('span',null,'法人類別'), labels, el('span',null,'當日'), el('span',null,'期間合計'));
+      plot.appendChild(axis);
+      [0, Math.floor((n - 1) / 2), n - 1].forEach(function (i, j) {
+        if (n >= 5 || (j === 0 || (j === 2 && n > 1))) labels.appendChild(el('span', null, md(days[i].date)));
+      });
+      Object.keys(actors).forEach(function (key) {
+        var view = institutionSeries(days, key, category.value);
+        var row = el('div', 'trend-row'), track = el('div', 'trend-track'), name = el('div');
+        var last = view.values[n-1], peak = Math.max(...view.values.map(Math.abs));
+        name.appendChild(el('b', null, actors[key]));
+        if (view.partial) name.appendChild(el('small', null, view.partial + ' 日有缺價'));
+        row.append(name, track, el('b', dir(last), flowAmount(last)), el('b', dir(view.total), flowAmount(view.total)));
+        view.values.forEach(function (v,i) {
+          var stick = el('div', 'trend-day ' + dir(v));
+          if (v === null) stick.textContent = '–';
+          else {
+            var bar = el('i');
+            bar.style.height = v === 0 ? '1px' : 'max(2px, ' + (47 * Math.abs(v)/peak) + '%)';
+            stick.appendChild(bar);
+          }
+          var gaps = days[i].rows[key]?.missing_prices?.[category.value]?.rows;
+          var lines = [days[i].date + ' · ' + actors[key], ['買賣超', v == null ? '資料不足' : flowAmount(v) + ' 億', dir(v)]];
+          if (gaps) lines.push(['缺收盤價', gaps + ' 列']);
+          stick.tabIndex = i === n-1 ? 0 : -1;
+          stick.setAttribute('aria-label', lines[0] + ' ' + lines[1][1]);
+          stick.addEventListener('keydown', function (event) {
+            var next = event.key === 'ArrowLeft' ? stick.previousSibling : event.key === 'ArrowRight' ? stick.nextSibling : null;
+            if (next) { event.preventDefault(); next.focus(); }
+          });
+          bindTip(stick, lines);
+          track.appendChild(stick);
+        });
+        plot.appendChild(row);
+      });
+    }
+    [market,category].forEach(function (node) { node.addEventListener('change', draw); });
+    draw();
+  }
+
+    // All comparisons use the same market and closing-price estimates. An
+  // official whole-market amount cannot be substituted for one product.
+  function institutionReading(split, day, market, category) {
+    var block = split?.markets?.[market], days = block?.series;
+    var names = {stock:'個股', active_etf:'主動式 ETF', other_etf:'其他 ETF', other:'其他商品'};
+    var actors = {foreign:'外資', foreign_dealer:'外資自營商', trust:'投信',
+      dealer_self:'自營商（自行買賣）', dealer_hedge:'自營商避險'};
+    if (!days?.length || split.data_date !== day || days[days.length - 1].date !== day || !names[category]) return null;
+    var today = days[days.length - 1];
+    // Ignore only floating point residue below a cent of TWD.
+    function clean(n) { return Math.abs(n) < 1e-10 ? 0 : n; }
+    function value(session, kind, product) {
+      var amount = session.rows?.[kind]?.[product];
+      return session.institution_status === 'ok' && Number.isFinite(amount) ? clean(amount) : null;
+    }
+    function partial(session, product) {
+      return session.rows?.total?.missing_prices?.[product]?.rows || 0;
+    }
+    function side(v) { return v > 0 ? '買超' : v < 0 ? '賣超' : '買賣相抵'; }
+    function balance(v) {
+      if (!v) return '買賣相抵';
+      var n = Math.abs(v);
+      return side(v) + ' ' + (n < .0001 ? '不到 1 萬元' : n < .01 ?
+        num(n * 10000, 1) + ' 萬元' : num(n, 2) + ' 億元');
+    }
+    var total = value(today, 'total', category);
+    var label = md(day) + ' ' + (market === 'listed' ? '上市' : '上櫃') + names[category];
+    if (total === null) return {label:label, total:null};
+
+    function attribution() {
+      var rows = Object.keys(actors).map(function (key) {
+        return {name:actors[key], net:value(today, key, category)};
+      });
+      if (rows.some(function (r) { return r.net === null; })) return '法人分類資料不足，暫時無法比較。';
+      rows.sort(function (a, b) { return Math.abs(b.net) - Math.abs(a.net); });
+      var lead = rows[0], other = rows.find(function (r) { return r.net * lead.net < 0; });
+      if (!lead.net) return '各類法人買賣都相抵。';
+      var text = lead.name + balance(lead.net);
+      text += other ? '，' + other.name + '則' + balance(other.net) + '。' : '，金額居首。';
+      var hedge = value(today, 'dealer_hedge', category);
+      if (hedge) {
+        var rest = clean(total - hedge);
+        text += '扣除自營商避險後，' + (rest * total > 0 ? '仍' : rest * total < 0 ? '反而' : '') + balance(rest) + '。';
+      }
+      return text;
+    }
+
+    function windowOf(n) {
+      var window = days.slice(-n);
+      var values = window.map(function (s) { return value(s, 'total', category); });
+      return {
+        values:values,
+        partial:window.filter(function (s) { return partial(s, category); }).length,
+        net:values.length !== n || values.includes(null) ? null :
+          clean(values.reduce(function (sum, v) { return sum + v; }, 0))
+      };
+    }
+    var week = windowOf(5), month = windowOf(20);
+    function recent() {
+      if (week.net === null) return '近 5 個交易日資料不足，無法判斷是否連續。';
+      var buys = week.values.filter(function (v) { return v > 0; }).length;
+      var sells = week.values.filter(function (v) { return v < 0; }).length;
+      var text = buys === 5 || sells === 5 ? '連續 5 日' + side(total) :
+        '近 5 日有 ' + buys + ' 日買超、' + sells + ' 日賣超';
+      text += '，合計' + balance(week.net) + '。';
+      if ((buys - sells) * week.net < 0) {
+        text += side(week.net) + '的日子較少，金額卻更大。';
+      } else if (total * week.net < 0) {
+        text += '當日和近 5 日合計方向相反。';
+      } else if (month.net !== null && week.net * month.net !== 0) {
+        text += '近 20 日合計' + (week.net * month.net > 0 ? '也是' : '則是') + side(month.net) + '。';
+      }
+      return text;
+    }
+    var stock = category === 'stock', peer = stock ? 'active_etf' : 'stock';
+    var peerTotal = value(today, 'total', peer);
+    var comparison = '同市場' + names[peer] + (stock ? ' ' : '') + (peerTotal === null ? '資料不足' :
+      (partial(today, peer) ? '在有收盤價的部分' : '') + balance(peerTotal) +
+      (peerTotal * total < 0 ? '，方向相反' : peerTotal * total > 0 ? '，方向相同' : '')) + '。';
+    comparison += stock ? '可在「產業」找出法人買賣集中的產業，再看上漲家數是否過半。' :
+      category === 'other' ? '「其他」包含個股與 ETF 以外的商品。要看股票，請切到「個股」。' :
+      '想看股票就切到「個股」。ETF 的買賣超無法告訴你基金增減了哪些持股。';
+    var notes = [];
+    if (partial(today, category)) notes.push('當日缺 ' + partial(today, category) + ' 筆收盤價');
+    if (week.net !== null && week.partial) notes.push('近 5 日有 ' + week.partial + ' 日缺價');
+    if (month.net !== null && month.partial) notes.push('近 20 日有 ' + month.partial + ' 日缺價');
+    return {label:label, total:total, amount:balance(total), attribution:attribution(),
+      recent:recent(), comparison:comparison, peer:names[peer], values:week.values,
+      coverage:notes.length ? notes.join('，') + '。缺價日只計有收盤價的部分。' : ''};
+  }
+
+  function renderInstitutionGuide() {
+    var box = document.getElementById('institutionGuide'), market = document.getElementById('trendMarket');
+    var category = document.getElementById('trendCategory');
+    if (!box || !market || !category || !D.institutionsplit) return;
+    function draw() {
+      var read = institutionReading(D.institutionsplit, D.date, market.value, category.value);
+      var expanded = box.querySelector('details')?.open;
+      box.replaceChildren();
+      if (!read || read.total === null) {
+        box.appendChild(el('p', 'ig-gap', (read ? read.label : '資料日') + '缺少可估算的法人淨額，暫停解讀。'));
+        return;
+      }
+      var head = el('div', 'ig-head');
+      head.append(el('span', null, read.label + ' · 三大法人合計估算'), el('strong', dir(read.total), read.amount),
+        el('span', 'ig-key', '正數表示買進多於賣出，負數相反。正負只描述買賣差額，無法預測股價。'));
+      box.appendChild(head);
+      if (read.coverage) box.appendChild(el('p', 'ig-gap', read.coverage));
+      var grid = el('div', 'ig-grid');
+      function add(title, text) {
+        var column = el('div'), heading = el('h3', null, title);
+        column.append(heading, el('p', null, text));
+        grid.appendChild(column);
+        return heading;
+      }
+      add('誰的影響較大？', read.attribution);
+      var trend = add('近幾天都一樣嗎？', read.recent);
+      var strip = el('span', 'ig-strip');
+      strip.setAttribute('role', 'img');
+      strip.setAttribute('aria-label', '由舊到新，' + read.values.map(function (v) {
+        return v === null ? '缺值' : v > 0 ? '買超' : v < 0 ? '賣超' : '相抵';
+      }).join('、'));
+      read.values.forEach(function (v) {
+        strip.appendChild(el('span', dir(v), v === null ? '？' : v > 0 ? '＋' : v < 0 ? '−' : '0'));
+      });
+      trend.appendChild(strip);
+      add('和' + read.peer + (read.peer === '個股' ? '' : ' ') + '一起看', read.comparison);
+      box.appendChild(grid);
+      var help = el('details', 'ig-help');
+      help.open = !!expanded;
+      help.append(el('summary', null, '怎麼用這些數字看自己關心的股票？'),
+        el('p', null, '先切到股票所屬的上市或上櫃市場，再選「個股」。若當日與近 5 日合計方向不同，先回看每日柱子，確認是否只有一天金額特別大。'),
+        el('p', null, '避險是為了抵銷原有部位的風險。若扣除避險後方向改變，就不能把合計當成所有法人對股票的共同看法。'),
+        el('p', null, '最後核對關心的個股是否也有同方向的法人買賣超。即使市場買超，單一股票仍可能被賣超。'));
+      box.appendChild(help);
+    }
+    market.addEventListener('change', draw);
+    category.addEventListener('change', draw);
+    draw();
+  }
+
+  renderCapitalFlow();
+  renderInstitutionTrend();
+  renderInstitutionGuide();
 
   // ---------- gaps & footer ----------
   function renderFooter() {
@@ -2783,14 +3329,13 @@ td .del{min-height:32px;padding:4px 10px;font-size:12px}
     gap.textContent = (D.gaps || []).length ? '尚未取得：' + D.gaps.join('、') + '。缺的部分顯示「—」，不放推估數字。' : '';
     gap.hidden = !(D.gaps || []).length;
     var f = document.getElementById('footer');
+    var reminder = D.public_candidates ? '這頁包含系統研究候選，排名與分數代表研究優先順序，不是報酬預測或投資建議。'
+      : '這頁由程式依公開市場資料產生，僅供研究參考。';
     var lines = [
       ['資料來源：', '證交所每日收盤行情與價格指數、三大法人買賣超日報（T86）、三大法人買賣金額統計表（BFI82U）；櫃買中心上櫃股票行情、三大法人買賣明細、上櫃股票當日彙總（' + D.window_days[0] + '～' + D.date + '，共 ' + D.window_days.length + ' 個交易日）；產業別與發行股數取自證交所／櫃買中心公司基本資料（出表日 ' + D.company_list_date + '）。'],
       ['計算方式：', '普通股＝公司基本資料內、排除存託憑證的上市櫃股票，共 ' + D.stock_count + ' 檔。產業占比＝產業成交值合計÷普通股成交值合計；漲跌用「收盤價×發行股數」加權；今日漲跌用官方漲跌幅，5／20 日用收盤價比較、未還原除權息。發行股數為最新一版，用於過去 20 日的權重時是近似。'],
       ['法人：', '個股法人以「張」呈現（1 張＝1,000 股），外資含外資自營商，自營商含自行買賣與避險；「法人估算」＝淨股數×當日收盤價，不是官方成交金額。上市法人金額是官方統計，只含上市。'],
-      ['提醒：', D.private
-        ? '這份「自己看」版本多了系統研究候選與個股追蹤，只在本機；交易紀錄存在 data/user_input/trade_journal/，不會進 Git 或公開網站。這不是投資建議。'
-        : (D.public_candidates ? '這頁包含系統研究候選，排名與分數代表研究優先順序，不是報酬預測或投資建議。'
-          : '這頁只有市場層級的公開資料，由程式自動產生，不含任何人的持股，也不是投資建議。')]
+      ['提醒：', reminder]
     ];
     if (RETAIL) lines.splice(3, 0, ['融資與當沖：', '證交所「融資融券彙總」「當日沖銷交易標的及成交量值」、櫃買中心「上櫃股票融資融券餘額」「現股當沖交易統計資訊」（'
       + RETAIL.dates[0] + '～' + RETAIL.dates[RETAIL.dates.length - 1] + '）。融資、融券以「張」呈現，融資餘額金額為官方融資金額；交易所在 T+2 前會修正當沖數字，之前顯示的是初值。']);
@@ -2869,32 +3414,9 @@ td .del{min-height:32px;padding:4px 10px;font-size:12px}
     var b = e.target.closest('button'); if (!b) return;
     contribBy = b.dataset.by; pressGroup('contribTabs', 'by', contribBy); renderContrib();
   });
-  document.getElementById('tradeForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var f = e.target.elements, button = e.target.querySelector('button[type="submit"]');
-    button.disabled = true;
-    journalApi('/api/journal', { date: f.date.value, symbol: f.symbol.value.trim().toUpperCase(), side: f.side.value,
-      shares: f.shares.value, price: f.price.value, fee: f.fee.value, mode: f.mode.value, note: f.note.value })
-      .then(function (data) {
-        var x = data.entry;
-        ['shares', 'price', 'fee', 'note'].forEach(function (name) { f[name].value = ''; });
-        return loadJournal('已記錄：' + x.date + ' ' + x.name + ' ' + SIDE_NAMES[x.side] + ' ' + num(x.shares) + ' 股 @ ' + x.price + '。');
-      })
-      .catch(function (err) { setTradeStatus('沒有記錄：' + err.message); })
-      .then(function () { button.disabled = false; });
-  });
-  document.getElementById('tradeTable').addEventListener('click', function (e) {
-    var b = e.target.closest('button.del'); if (!b) return;
-    if (!window.confirm('確定刪除這筆紀錄？刪除後無法復原。')) return;
-    journalApi('/api/journal/delete', { id: b.dataset.id })
-      .then(function () { return loadJournal('已刪除一筆紀錄。'); })
-      .catch(function (err) { setTradeStatus('沒有刪除：' + err.message); });
-  });
-  document.getElementById('tradeFilterClear').addEventListener('click', function () { tradeFilter = ''; renderTradeTable(); });
   // One view at a time; the link keeps it (#industry). A view whose panels all stayed hidden gets no button.
-  var VIEWS = ['overview', 'research', 'industry', 'institution', 'retail', 'tracking'];
-  if (D.private) VIEWS.splice(VIEWS.indexOf('tracking'), 0, 'foreign');
-  
+  var VIEWS = ['overview', 'research', 'industry', 'institution', 'retail'];
+
   function viewHasContent(name) {
     return [].some.call(document.querySelectorAll('#view-' + name + ' > .panel, #view-' + name + ' > .kpis'),
       function (node) { return !node.hidden; });
@@ -2927,7 +3449,7 @@ td .del{min-height:32px;padding:4px 10px;font-size:12px}
   function renderCharts() {
     renderInstitutionSplitChart();
     renderTreemap(); renderBars(); renderInstBars(); renderBreadth(); renderHeat(); renderSector(); renderSectorHistory(); renderDrivers(); renderInstHistory(); renderFutures(); renderRetail(); renderKlines();
-    renderTrackKlines(); renderContrib(); renderDist(); renderScatter();
+    renderContrib(); renderDist(); renderScatter();
   }
   var resizeTimer;
   window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(renderCharts, 150); });
@@ -2938,9 +3460,8 @@ td .del{min-height:32px;padding:4px 10px;font-size:12px}
 
   renderHeader(); renderHeadlines(); renderKpis(); renderSummary(); renderContrib(); renderDist(); renderBreadth(); renderScatter(); renderCandidates(); renderTreemap(); renderScale(); renderBars();
   renderHeat(); renderSector(); renderSectorHistory(); renderDrivers(); renderTop10(); renderIndustries(); renderListedInst(); renderInstHistory(); renderInstBars(); renderFlow();
-  renderFutures(); renderRetail(); renderRetailList(); renderFooter(); renderTracking(); 
-  
-  if (D.private) { setTradeStatus('讀取交易紀錄中…'); loadJournal(); }
+  renderFutures(); renderRetail(); renderRetailList(); renderFooter();
+
   if (RISK) {  // open on the first kind that has stocks; the discovery tables' tags come from the generator
     riskKind = Object.keys(RISK_TABS).filter(function (k) { return riskRows(k).length; })[0] || 'disposition';
     pressGroup('riskTabs', 'risk', riskKind); renderRisk();
